@@ -1,132 +1,164 @@
-# ReelForge Landing Page
+# ReelForge
 
-A complete landing page for selling AI video automation skill packs, with Stripe checkout integration.
+AI-powered viral reel creation platform. Create viral 3D explainer videos automatically.
 
 ## Features
 
-- 🎨 Modern dark theme design
-- 💳 Stripe checkout integration (one-time + subscriptions)
-- 📱 Fully responsive
-- 🔄 Monthly/Yearly billing toggle
-- 📊 Plausible analytics ready
-- 📄 Legal pages (Terms, Privacy, Refund)
-- ✨ Demo mode for testing without Stripe
+- 🎬 AI-powered video script generation
+- 🔥 Viral trend detection
+- 🗣️ Voice generation (ElevenLabs integration ready)
+- 📱 Auto-publishing to social platforms
+- 💳 Stripe subscription payments
+- 👤 User authentication & dashboard
 
 ## Quick Start
 
-### 1. Preview (Static)
-
-Just open `index.html` in a browser, or:
+### 1. Install dependencies
 
 ```bash
-cd ~/Projects/reelforge-landing
-python3 -m http.server 8080
-# Open http://localhost:8080
+npm install
 ```
 
-### 2. Full Setup with Stripe
+### 2. Set up the database
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+```bash
+npm run setup
+```
 
-2. **Configure Stripe:**
-   - Copy `.env.example` to `.env`
-   - Add your Stripe keys from [Stripe Dashboard](https://dashboard.stripe.com/apikeys)
-   - Create products in [Stripe Products](https://dashboard.stripe.com/products):
-     - Starter Pack: $59 one-time
-     - Autopilot: $399 one-time
-   - Add the price IDs to `.env`
+This creates a SQLite database with sample data and a demo user:
+- Email: `demo@reelforge.ai`
+- Password: `demo123`
 
-3. **Update the publishable key:**
-   - Edit `checkout.js` line 8
-   - Replace `pk_test_YOUR_STRIPE_PUBLISHABLE_KEY` with your key
+### 3. Configure environment
 
-4. **Run the server:**
-   ```bash
-   npm start
-   # Open http://localhost:3000
-   ```
+Copy `.env.example` to `.env` and fill in your keys:
 
-5. **Set up webhooks (for production):**
-   - Go to [Stripe Webhooks](https://dashboard.stripe.com/webhooks)
-   - Add endpoint: `https://yourdomain.com/webhook`
-   - Select events: `checkout.session.completed`, `customer.subscription.*`, `invoice.payment_failed`
-   - Add the webhook secret to `.env`
+```bash
+cp .env.example .env
+```
+
+Required for payments:
+- `STRIPE_SECRET_KEY` - Get from [Stripe Dashboard](https://dashboard.stripe.com/test/apikeys)
+- `STRIPE_PUBLISHABLE_KEY` - Same location
+- `STRIPE_WEBHOOK_SECRET` - Create a webhook in Stripe
+
+### 4. Start the server
+
+```bash
+npm start
+```
+
+Or for development with auto-reload:
+
+```bash
+npm run dev
+```
+
+Visit `http://localhost:3000`
 
 ## Project Structure
 
 ```
-reelforge-landing/
-├── index.html          # Main landing page
-├── styles.css          # Main stylesheet
-├── checkout.js         # Stripe checkout handler
-├── server.js           # Express backend for Stripe
-├── success.html        # Post-purchase page
-├── terms.html          # Terms of Service
-├── privacy.html        # Privacy Policy
-├── refund.html         # Refund Policy
-├── legal.css           # Legal pages styles
-├── package.json        # Node.js dependencies
-├── .env.example        # Environment variables template
-└── README.md           # This file
+reelforge/
+├── public/           # Frontend files
+│   ├── index.html    # Landing page
+│   ├── dashboard.html # User dashboard
+│   ├── styles.css    # Main styles
+│   ├── app.js        # Landing page JS
+│   └── dashboard.js  # Dashboard JS
+├── data/             # SQLite database
+├── server.js         # Express API server
+├── setup-db.js       # Database setup script
+├── package.json
+└── .env              # Environment variables
 ```
 
-## Pricing Structure
+## API Endpoints
 
-| Plan | Price | Type |
-|------|-------|------|
-| Starter Pack | $59 | One-time |
-| Autopilot | $399 | One-time |
+### Authentication
+- `POST /api/auth/signup` - Create account
+- `POST /api/auth/login` - Login
+- `POST /api/auth/logout` - Logout
+- `GET /api/auth/me` - Get current user
 
-## Customization
+### Reels
+- `GET /api/reels` - List user's reels
+- `GET /api/reels/:id` - Get single reel
+- `POST /api/reels` - Create new reel
+- `DELETE /api/reels/:id` - Delete reel
 
-### Change Branding
-- Edit logo in `index.html` (search for `.logo-icon svg`)
-- Update colors in `styles.css` (`:root` variables)
-- Replace "ReelForge" with your brand name
+### Other
+- `GET /api/trending` - Get trending topics
+- `GET /api/stats` - Get user statistics
+- `GET /api/pricing` - Get pricing info
 
-### Change Pricing
-1. Update prices in `index.html`
-2. Update prices in `checkout.js` (demo modal)
-3. Create matching products in Stripe Dashboard
-4. Update `.env` with new price IDs
+### Payments (Stripe)
+- `POST /api/create-checkout-session` - Start checkout
+- `POST /api/create-portal-session` - Open billing portal
+- `POST /api/webhook` - Stripe webhook handler
 
-### Add Analytics
-The site includes Plausible Analytics by default (privacy-friendly, no cookies). To use it:
-1. Sign up at [plausible.io](https://plausible.io)
-2. Add your domain
-3. Update the `data-domain` in `index.html`
+## Stripe Setup
 
-For Google Analytics, add your GA4 script to `index.html`.
+1. Create a [Stripe account](https://stripe.com)
+2. Go to Developers > API Keys and copy your test keys
+3. Create Products in Stripe Dashboard:
+   - Creator Monthly ($19/mo)
+   - Creator Yearly ($144/yr)
+   - Pro Monthly ($49/mo)
+   - Pro Yearly ($348/yr)
+   - Autopilot Monthly ($79/mo)
+   - Autopilot Yearly ($588/yr)
+4. Copy the Price IDs to your `.env` file
+5. Set up a webhook pointing to `/api/webhook` with events:
+   - `checkout.session.completed`
+   - `customer.subscription.updated`
+   - `customer.subscription.deleted`
 
 ## Deployment
 
-### Vercel (Recommended)
-```bash
-npm i -g vercel
-vercel
-```
+### Railway (Recommended)
 
-### Netlify
 1. Push to GitHub
-2. Connect repo in Netlify
-3. Set build command: (none)
-4. Set publish directory: `.`
+2. Connect repo to [Railway](https://railway.app)
+3. Add environment variables
+4. Deploy!
+
+### Render
+
+1. Create new Web Service
+2. Connect GitHub repo
+3. Build command: `npm install && npm run setup`
+4. Start command: `npm start`
 5. Add environment variables
 
-### Traditional Hosting
-Upload all files to your web server. For the backend:
-1. Set up Node.js on your server
-2. Configure environment variables
-3. Run with PM2 or similar: `pm2 start server.js`
+### Manual VPS
 
-## Support
+```bash
+git clone https://github.com/yourusername/reelforge.git
+cd reelforge
+npm install
+npm run setup
+NODE_ENV=production npm start
+```
 
-- Email: support@reelforge.ai
-- Response time: Within 24 hours
+Use PM2 or systemd to keep it running.
+
+## Option B: Real AI Integration
+
+To add real AI features, you'll need:
+
+1. **Claude API** (script generation)
+   - Get API key from [Anthropic](https://console.anthropic.com)
+   - Add to `.env` as `CLAUDE_API_KEY`
+
+2. **ElevenLabs** (voice generation)
+   - Get API key from [ElevenLabs](https://elevenlabs.io)
+   - Add to `.env` as `ELEVENLABS_API_KEY`
+
+3. **Video Rendering**
+   - Integrate [Remotion](https://remotion.dev) for programmatic video
+   - Or use external service like Creatomate
 
 ## License
 
-MIT License - feel free to use this template for your own products.
+MIT

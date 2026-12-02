@@ -1591,6 +1591,16 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
   color: var(--accent-primary);
 }
 
+.form-error {
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--error);
+  border-radius: var(--radius-md);
+  color: var(--error);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 /* Loading Button */
 .btn-loading {
   display: flex;

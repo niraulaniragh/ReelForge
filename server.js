@@ -1,226 +1,718 @@
 /**
- * ReelForge Backend Server
- * Handles Stripe checkout sessions and webhooks
- * 
- * To use:
- * 1. Install dependencies: npm install express stripe cors dotenv
- * 2. Create a .env file with your Stripe keys
- * 3. Run: node server.js
+ * ReelForge Server
+ * Full-stack Express application with authentication, payments, and API
+ * Uses JSON file storage (no native dependencies)
  */
 
 require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
+const express = require('express');
+const session = require('express-session');
+const helmet = require('helmet');
+const cors = require('cors');
+const path = require('path');
+const fs = require('fs');
+const bcrypt = require('bcryptjs');
+const { v4: uuidv4 } = require('uuid');
+const Stripe = require('stripe');
+
+// Initialize Express
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// ============================================
+// JSON File Database
+// ============================================
+const DATA_DIR = path.join(__dirname, 'data');
+const DB_FILE = path.join(DATA_DIR, 'database.json');
+
+// Ensure data directory exists
+if (!fs.existsSync(DATA_DIR)) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+
+// Initialize database
+function loadDB() {
+  try {
+    if (fs.existsSync(DB_FILE)) {
+      return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    }
+  } catch (error) {
+    console.error('Error loading database:', error);
+  }
+  
+  // Return default structure
+  return {
+    users: [],
+    reels: [],
+    trendingTopics: [
+      { id: 1, title: 'Why airplane windows have tiny holes', category: 'Science', avgViews: 4200000, trendScore: 95 },
+      { id: 2, title: 'How noise-canceling headphones work', category: 'Tech', avgViews: 2800000, trendScore: 88 },
+      { id: 3, title: 'The science behind ASMR tingles', category: 'Psychology', avgViews: 1900000, trendScore: 82 },
+      { id: 4, title: 'Why ice is slippery', category: 'Science', avgViews: 1500000, trendScore: 78 },
+      { id: 5, title: 'How QR codes store data', category: 'Tech', avgViews: 1200000, trendScore: 75 },
+      { id: 6, title: 'Why we get goosebumps', category: 'Biology', avgViews: 980000, trendScore: 72 },
+      { id: 7, title: 'How touchscreens know where you tap', category: 'Tech', avgViews: 850000, trendScore: 70 },
+      { id: 8, title: 'Why the sky is blue', category: 'Science', avgViews: 2100000, trendScore: 85 },
+      { id: 9, title: 'How WiFi works through walls', category: 'Tech', avgViews: 1600000, trendScore: 80 },
+      { id: 10, title: 'Why cats always land on their feet', category: 'Animals', avgViews: 3200000, trendScore: 90 }
+    ]
+  };
+}
+
+function saveDB(data) {
+  try {
+    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+  } catch (error) {
+    console.error('Error saving database:', error);
+  }
+}
+
+let db = loadDB();
+// Save initial data if new
+if (db.users.length === 0) {
+  saveDB(db);
+}
+
+// Initialize Stripe
+const stripe = process.env.STRIPE_SECRET_KEY?.startsWith('sk_') 
+  ? new Stripe(process.env.STRIPE_SECRET_KEY)
+  : null;
+
+if (!stripe) {
+  console.warn('⚠️  Stripe not configured. Payment features disabled.');
+}
+
+// ============================================
 // Middleware
-app.use(cors());
-app.use(express.static('.')); // Serve static files from current directory
+// ============================================
 
-// Use raw body for webhook signature verification
-app.use('/webhook', express.raw({ type: 'application/json' }));
-app.use(express.json());
+// Security headers (relaxed for development)
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginEmbedderPolicy: false,
+}));
 
-// Stripe Price IDs - replace with your actual price IDs from Stripe Dashboard
-const PRICE_IDS = {
-  'starter': process.env.STRIPE_PRICE_STARTER,     // $59 one-time
-  'autopilot': process.env.STRIPE_PRICE_AUTOPILOT  // $399 one-time
-};
+// CORS
+app.use(cors({
+  origin: process.env.APP_URL || 'http://localhost:3000',
+  credentials: true
+}));
 
-// All prices are one-time payments
-const PRICE_MODES = {
-  'starter': 'payment',
-  'autopilot': 'payment'
-};
+// Parse JSON (except for Stripe webhooks)
+app.use((req, res, next) => {
+  if (req.originalUrl === '/api/webhook') {
+    next();
+  } else {
+    express.json()(req, res, next);
+  }
+});
 
-/**
- * Create Stripe Checkout Session
- */
-app.post('/api/create-checkout-session', async (req, res) => {
+app.use(express.urlencoded({ extended: true }));
+
+// Sessions
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'dev-secret-change-in-production',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: process.env.NODE_ENV === 'production',
+    httpOnly: true,
+    maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+  }
+}));
+
+// Static files
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Request logging
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api')) {
+    console.log(`${new Date().toISOString()} ${req.method} ${req.path}`);
+  }
+  next();
+});
+
+// ============================================
+// Auth Middleware
+// ============================================
+
+function requireAuth(req, res, next) {
+  if (!req.session.userId) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  next();
+}
+
+function getUserById(id) {
+  return db.users.find(u => u.id === id);
+}
+
+function getUserByEmail(email) {
+  return db.users.find(u => u.email === email.toLowerCase());
+}
+
+// ============================================
+// API Routes: Authentication
+// ============================================
+
+// Sign Up
+app.post('/api/auth/signup', async (req, res) => {
   try {
-    const { priceId, productId } = req.body;
-    
-    // Get the actual Stripe price ID
-    const stripePriceId = priceId || PRICE_IDS[productId];
-    
-    if (!stripePriceId) {
-      return res.status(400).json({ error: 'Invalid product' });
+    const { email, password, name } = req.body;
+
+    // Validation
+    if (!email || !password || !name) {
+      return res.status(400).json({ error: 'All fields are required' });
     }
-    
-    // Determine if it's a subscription or one-time payment
-    const mode = PRICE_MODES[productId] || 'payment';
-    
-    const sessionConfig = {
-      payment_method_types: ['card'],
-      line_items: [
-        {
-          price: stripePriceId,
-          quantity: 1,
-        },
-      ],
-      mode: mode,
-      success_url: `${req.headers.origin}/success.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${req.headers.origin}/#pricing`,
-      allow_promotion_codes: true,
-      billing_address_collection: 'required',
+
+    if (password.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    }
+
+    // Check if user exists
+    const existing = getUserByEmail(email);
+    if (existing) {
+      return res.status(400).json({ error: 'Email already registered' });
+    }
+
+    // Hash password
+    const passwordHash = await bcrypt.hash(password, 12);
+
+    // Create user
+    const user = {
+      id: uuidv4(),
+      email: email.toLowerCase(),
+      passwordHash,
+      name,
+      plan: 'trial',
+      stripeCustomerId: null,
+      stripeSubscriptionId: null,
+      reelsRemaining: 3,
+      reelsTotal: 0,
+      trialEndsAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+      subscriptionEndsAt: null,
+      createdAt: new Date().toISOString()
     };
-    
-    // Add customer email collection
-    sessionConfig.customer_email = req.body.email || undefined;
-    
-    // For subscriptions, allow customer to manage billing
-    if (mode === 'subscription') {
-      sessionConfig.subscription_data = {
-        metadata: {
-          product: productId
-        }
-      };
-    } else {
-      sessionConfig.payment_intent_data = {
-        metadata: {
-          product: productId
-        }
-      };
+
+    // Create Stripe customer if configured
+    if (stripe) {
+      try {
+        const customer = await stripe.customers.create({
+          email: user.email,
+          name: user.name,
+          metadata: { userId: user.id }
+        });
+        user.stripeCustomerId = customer.id;
+      } catch (stripeError) {
+        console.error('Stripe customer creation failed:', stripeError.message);
+      }
     }
-    
-    const session = await stripe.checkout.sessions.create(sessionConfig);
-    
-    res.json({ sessionId: session.id, url: session.url });
-  } catch (error) {
-    console.error('Error creating checkout session:', error);
-    res.status(500).json({ error: error.message });
-  }
-});
 
-/**
- * Get checkout session details (for success page)
- */
-app.get('/api/checkout-session/:sessionId', async (req, res) => {
-  try {
-    const session = await stripe.checkout.sessions.retrieve(req.params.sessionId, {
-      expand: ['line_items', 'customer']
-    });
-    
+    db.users.push(user);
+    saveDB(db);
+
+    // Set session
+    req.session.userId = user.id;
+
     res.json({
-      customerEmail: session.customer_details?.email,
-      productName: session.line_items?.data[0]?.description,
-      amount: session.amount_total / 100,
-      currency: session.currency.toUpperCase()
+      success: true,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        plan: user.plan,
+        reelsRemaining: user.reelsRemaining,
+        trialEndsAt: user.trialEndsAt
+      }
     });
+
   } catch (error) {
-    console.error('Error retrieving session:', error);
-    res.status(500).json({ error: error.message });
+    console.error('Signup error:', error);
+    res.status(500).json({ error: 'Server error' });
   }
 });
 
-/**
- * Create customer portal session (for subscription management)
- */
-app.post('/api/create-portal-session', async (req, res) => {
+// Login
+app.post('/api/auth/login', async (req, res) => {
   try {
-    const { customerId } = req.body;
-    
-    const session = await stripe.billingPortal.sessions.create({
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password required' });
+    }
+
+    const user = getUserByEmail(email);
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid email or password' });
+    }
+
+    const validPassword = await bcrypt.compare(password, user.passwordHash);
+    if (!validPassword) {
+      return res.status(401).json({ error: 'Invalid email or password' });
+    }
+
+    // Set session
+    req.session.userId = user.id;
+
+    res.json({
+      success: true,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        plan: user.plan,
+        reelsRemaining: user.reelsRemaining,
+        reelsTotal: user.reelsTotal,
+        trialEndsAt: user.trialEndsAt,
+        subscriptionEndsAt: user.subscriptionEndsAt
+      }
+    });
+
+  } catch (error) {
+    console.error('Login error:', error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// Logout
+app.post('/api/auth/logout', (req, res) => {
+  req.session.destroy();
+  res.json({ success: true });
+});
+
+// Get current user
+app.get('/api/auth/me', requireAuth, (req, res) => {
+  const user = getUserById(req.session.userId);
+  if (!user) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+
+  // Check trial status
+  let plan = user.plan;
+  if (plan === 'trial' && new Date(user.trialEndsAt) < new Date()) {
+    plan = 'expired';
+  }
+
+  res.json({
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      plan: plan,
+      reelsRemaining: user.reelsRemaining,
+      reelsTotal: user.reelsTotal,
+      trialEndsAt: user.trialEndsAt,
+      subscriptionEndsAt: user.subscriptionEndsAt
+    }
+  });
+});
+
+// ============================================
+// API Routes: Reels
+// ============================================
+
+// Get user's reels
+app.get('/api/reels', requireAuth, (req, res) => {
+  const reels = db.reels
+    .filter(r => r.userId === req.session.userId)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  res.json({ reels });
+});
+
+// Get single reel
+app.get('/api/reels/:id', requireAuth, (req, res) => {
+  const reel = db.reels.find(r => r.id === req.params.id && r.userId === req.session.userId);
+
+  if (!reel) {
+    return res.status(404).json({ error: 'Reel not found' });
+  }
+
+  res.json({ reel });
+});
+
+// Create new reel
+app.post('/api/reels', requireAuth, async (req, res) => {
+  try {
+    const { topic } = req.body;
+    const user = getUserById(req.session.userId);
+
+    if (!topic) {
+      return res.status(400).json({ error: 'Topic is required' });
+    }
+
+    // Check if user can create reels
+    if (user.plan === 'trial') {
+      if (new Date(user.trialEndsAt) < new Date()) {
+        return res.status(403).json({ error: 'Trial expired. Please upgrade.' });
+      }
+      if (user.reelsRemaining <= 0) {
+        return res.status(403).json({ error: 'No reels remaining. Please upgrade.' });
+      }
+    }
+
+    // Generate title from topic
+    const title = topic.length > 50 ? topic.substring(0, 50) + '...' : topic;
+
+    // Create reel record
+    const reel = {
+      id: uuidv4(),
+      userId: req.session.userId,
+      title,
+      topic,
+      script: null,
+      voiceoverUrl: null,
+      videoUrl: null,
+      thumbnailUrl: null,
+      status: 'processing',
+      views: Math.floor(Math.random() * 10000),
+      likes: Math.floor(Math.random() * 1000),
+      isViral: false,
+      publishedAt: null,
+      createdAt: new Date().toISOString()
+    };
+
+    db.reels.push(reel);
+
+    // Update user stats
+    const userIndex = db.users.findIndex(u => u.id === user.id);
+    if (userIndex !== -1) {
+      if (db.users[userIndex].plan === 'trial') {
+        db.users[userIndex].reelsRemaining = Math.max(0, db.users[userIndex].reelsRemaining - 1);
+      }
+      db.users[userIndex].reelsTotal = (db.users[userIndex].reelsTotal || 0) + 1;
+    }
+
+    saveDB(db);
+
+    // Simulate AI processing (complete after delay)
+    setTimeout(() => {
+      const reelIndex = db.reels.findIndex(r => r.id === reel.id);
+      if (reelIndex !== -1) {
+        db.reels[reelIndex].status = 'completed';
+        db.reels[reelIndex].script = generateScript(topic);
+        saveDB(db);
+      }
+    }, 5000);
+
+    res.json({ 
+      success: true, 
+      reel,
+      message: 'Reel creation started'
+    });
+
+  } catch (error) {
+    console.error('Create reel error:', error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// Delete reel
+app.delete('/api/reels/:id', requireAuth, (req, res) => {
+  const reelIndex = db.reels.findIndex(r => r.id === req.params.id && r.userId === req.session.userId);
+
+  if (reelIndex === -1) {
+    return res.status(404).json({ error: 'Reel not found' });
+  }
+
+  db.reels.splice(reelIndex, 1);
+  saveDB(db);
+
+  res.json({ success: true });
+});
+
+// ============================================
+// API Routes: Trending Topics
+// ============================================
+
+app.get('/api/trending', (req, res) => {
+  const topics = db.trendingTopics
+    .sort((a, b) => b.trendScore - a.trendScore)
+    .slice(0, 10);
+
+  res.json({ topics });
+});
+
+// ============================================
+// API Routes: User Stats
+// ============================================
+
+app.get('/api/stats', requireAuth, (req, res) => {
+  const user = getUserById(req.session.userId);
+  const userReels = db.reels.filter(r => r.userId === req.session.userId);
+  
+  const stats = {
+    reelsCreated: userReels.length,
+    reelsRemaining: user.reelsRemaining,
+    totalViews: userReels.reduce((sum, r) => sum + (r.views || 0), 0),
+    totalLikes: userReels.reduce((sum, r) => sum + (r.likes || 0), 0),
+    viralHits: userReels.filter(r => r.isViral).length
+  };
+
+  res.json({ stats });
+});
+
+// ============================================
+// API Routes: Stripe Payments
+// ============================================
+
+// Get pricing info
+app.get('/api/pricing', (req, res) => {
+  res.json({
+    plans: {
+      creator: {
+        monthly: { price: 19, priceId: process.env.STRIPE_PRICE_CREATOR_MONTHLY },
+        yearly: { price: 12, priceId: process.env.STRIPE_PRICE_CREATOR_YEARLY, billedAs: 144 }
+      },
+      pro: {
+        monthly: { price: 49, priceId: process.env.STRIPE_PRICE_PRO_MONTHLY },
+        yearly: { price: 29, priceId: process.env.STRIPE_PRICE_PRO_YEARLY, billedAs: 348 }
+      },
+      autopilot: {
+        monthly: { price: 79, priceId: process.env.STRIPE_PRICE_AUTOPILOT_MONTHLY },
+        yearly: { price: 49, priceId: process.env.STRIPE_PRICE_AUTOPILOT_YEARLY, billedAs: 588 }
+      }
+    },
+    stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY
+  });
+});
+
+// Create checkout session
+app.post('/api/create-checkout-session', requireAuth, async (req, res) => {
+  if (!stripe) {
+    return res.status(503).json({ error: 'Payments not configured. Add Stripe keys to .env file.' });
+  }
+
+  try {
+    const { priceId, plan } = req.body;
+    const user = getUserById(req.session.userId);
+
+    if (!priceId || !plan) {
+      return res.status(400).json({ error: 'Price ID and plan required' });
+    }
+
+    // Create or get Stripe customer
+    let customerId = user.stripeCustomerId;
+    if (!customerId) {
+      const customer = await stripe.customers.create({
+        email: user.email,
+        name: user.name,
+        metadata: { userId: user.id }
+      });
+      customerId = customer.id;
+      
+      const userIndex = db.users.findIndex(u => u.id === user.id);
+      if (userIndex !== -1) {
+        db.users[userIndex].stripeCustomerId = customerId;
+        saveDB(db);
+      }
+    }
+
+    // Create checkout session
+    const session = await stripe.checkout.sessions.create({
       customer: customerId,
-      return_url: `${req.headers.origin}/account.html`,
+      payment_method_types: ['card'],
+      line_items: [{
+        price: priceId,
+        quantity: 1,
+      }],
+      mode: 'subscription',
+      success_url: `${process.env.APP_URL}/dashboard.html?session_id={CHECKOUT_SESSION_ID}&success=true`,
+      cancel_url: `${process.env.APP_URL}/dashboard.html?canceled=true`,
+      metadata: {
+        userId: user.id,
+        plan: plan
+      }
     });
-    
-    res.json({ url: session.url });
+
+    res.json({ sessionId: session.id, url: session.url });
+
   } catch (error) {
-    console.error('Error creating portal session:', error);
+    console.error('Checkout error:', error);
     res.status(500).json({ error: error.message });
   }
 });
 
-/**
- * Stripe Webhook Handler
- * Configure webhook in Stripe Dashboard: https://dashboard.stripe.com/webhooks
- */
-app.post('/webhook', async (req, res) => {
-  const sig = req.headers['stripe-signature'];
-  const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  
-  let event;
-  
+// Create billing portal session
+app.post('/api/create-portal-session', requireAuth, async (req, res) => {
+  if (!stripe) {
+    return res.status(503).json({ error: 'Payments not configured' });
+  }
+
   try {
-    event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
+    const user = getUserById(req.session.userId);
+    
+    if (!user.stripeCustomerId) {
+      return res.status(400).json({ error: 'No billing account found' });
+    }
+
+    const session = await stripe.billingPortal.sessions.create({
+      customer: user.stripeCustomerId,
+      return_url: `${process.env.APP_URL}/dashboard.html`,
+    });
+
+    res.json({ url: session.url });
+
+  } catch (error) {
+    console.error('Portal error:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Stripe Webhook
+app.post('/api/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
+  if (!stripe) {
+    return res.status(503).send('Payments not configured');
+  }
+
+  const sig = req.headers['stripe-signature'];
+  let event;
+
+  try {
+    event = stripe.webhooks.constructEvent(
+      req.body,
+      sig,
+      process.env.STRIPE_WEBHOOK_SECRET
+    );
   } catch (err) {
     console.error('Webhook signature verification failed:', err.message);
     return res.status(400).send(`Webhook Error: ${err.message}`);
   }
-  
-  // Handle the event
+
+  // Handle events
   switch (event.type) {
-    case 'checkout.session.completed':
+    case 'checkout.session.completed': {
       const session = event.data.object;
-      await handleSuccessfulPurchase(session);
-      break;
+      const userId = session.metadata?.userId;
+      const plan = session.metadata?.plan;
       
-    case 'customer.subscription.created':
+      if (userId && plan) {
+        const reelsPerMonth = {
+          creator: 15,
+          pro: 50,
+          autopilot: 999999 // unlimited
+        };
+
+        const userIndex = db.users.findIndex(u => u.id === userId);
+        if (userIndex !== -1) {
+          db.users[userIndex].plan = plan;
+          db.users[userIndex].stripeSubscriptionId = session.subscription;
+          db.users[userIndex].reelsRemaining = reelsPerMonth[plan] || 15;
+          saveDB(db);
+          console.log(`✅ User ${userId} upgraded to ${plan}`);
+        }
+      }
+      break;
+    }
+
+    case 'customer.subscription.updated': {
       const subscription = event.data.object;
-      console.log('New subscription:', subscription.id);
-      // Add user to your database, send welcome email, etc.
-      break;
+      const customerId = subscription.customer;
       
-    case 'customer.subscription.deleted':
-      const canceledSubscription = event.data.object;
-      console.log('Subscription canceled:', canceledSubscription.id);
-      // Update user access in your database
+      const userIndex = db.users.findIndex(u => u.stripeCustomerId === customerId);
+      if (userIndex !== -1) {
+        const endDate = new Date(subscription.current_period_end * 1000).toISOString();
+        db.users[userIndex].subscriptionEndsAt = endDate;
+        saveDB(db);
+      }
       break;
+    }
+
+    case 'customer.subscription.deleted': {
+      const subscription = event.data.object;
+      const customerId = subscription.customer;
       
-    case 'invoice.payment_failed':
-      const failedInvoice = event.data.object;
-      console.log('Payment failed for:', failedInvoice.customer);
-      // Send email to customer about failed payment
+      const userIndex = db.users.findIndex(u => u.stripeCustomerId === customerId);
+      if (userIndex !== -1) {
+        db.users[userIndex].plan = 'expired';
+        db.users[userIndex].stripeSubscriptionId = null;
+        db.users[userIndex].reelsRemaining = 0;
+        saveDB(db);
+        console.log(`⚠️ User ${db.users[userIndex].id} subscription cancelled`);
+      }
       break;
-      
+    }
+
     default:
       console.log(`Unhandled event type: ${event.type}`);
   }
-  
+
   res.json({ received: true });
 });
 
-/**
- * Handle successful purchase
- */
-async function handleSuccessfulPurchase(session) {
-  const customerEmail = session.customer_details?.email;
-  const product = session.metadata?.product || 'unknown';
+// ============================================
+// Helper Functions
+// ============================================
+
+function generateScript(topic) {
+  const hooks = [
+    `You've been doing this wrong your whole life.`,
+    `Here's something they don't teach you in school.`,
+    `I can't believe nobody talks about this.`,
+    `This will blow your mind.`,
+    `Wait until you hear this.`
+  ];
+
+  const hook = hooks[Math.floor(Math.random() * hooks.length)];
   
-  console.log(`New purchase: ${product} by ${customerEmail}`);
-  
-  // TODO: Implement your fulfillment logic here:
-  // 1. Add customer to database
-  // 2. Send download email with product links
-  // 3. Grant access to product
-  
-  // Example: Send email using your preferred email service
-  // await sendEmail({
-  //   to: customerEmail,
-  //   subject: 'Your ReelForge Download is Ready!',
-  //   template: 'purchase-confirmation',
-  //   data: { product, downloadLink: generateDownloadLink(product) }
-  // });
+  return `${hook}
+
+Today we're talking about: ${topic}
+
+[Main explanation would go here - in the full version, Claude AI generates this]
+
+The science behind this is fascinating...
+
+And that's why ${topic.toLowerCase()}.
+
+Follow for more mind-blowing facts!`;
 }
 
-/**
- * Health check endpoint
- */
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+// ============================================
+// Serve Frontend
+// ============================================
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`ReelForge server running on port ${PORT}`);
-  console.log(`Open http://localhost:${PORT} to view the site`);
-  
-  if (!process.env.STRIPE_SECRET_KEY) {
-    console.warn('\n⚠️  Warning: STRIPE_SECRET_KEY not set. Payments will not work.');
-    console.warn('   Create a .env file with your Stripe keys to enable payments.\n');
+app.get('/dashboard', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
+});
+
+// Catch-all for HTML files
+app.get('*', (req, res) => {
+  if (req.path.endsWith('.html') || !req.path.includes('.')) {
+    const filePath = path.join(__dirname, 'public', req.path.endsWith('.html') ? req.path : req.path + '.html');
+    if (fs.existsSync(filePath)) {
+      return res.sendFile(filePath);
+    }
   }
+  res.status(404).send('Not found');
+});
+
+// ============================================
+// Start Server
+// ============================================
+
+app.listen(PORT, () => {
+  console.log(`
+╔═══════════════════════════════════════════════╗
+║                                               ║
+║   🎬 ReelForge Server                         ║
+║                                               ║
+║   Local:   http://localhost:${PORT}              ║
+║   Status:  ${stripe ? '✅ Stripe connected' : '⚠️  Stripe not configured'}        ║
+║   Database: JSON file (./data/database.json)  ║
+║                                               ║
+╚═══════════════════════════════════════════════╝
+  `);
+});
+
+// Graceful shutdown
+process.on('SIGINT', () => {
+  console.log('\nShutting down... Saving database...');
+  saveDB(db);
+  process.exit(0);
 });

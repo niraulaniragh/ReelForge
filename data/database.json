@@ -1,0 +1,91 @@
+{
+  "users": [
+    {
+      "id": "fd217657-9908-4a16-9678-4505afb49f7f",
+      "email": "test@example.com",
+      "passwordHash": "$2a$12$Z1P3qbEq8pelVr31sJNlv.l4IT1ZqencQNGFp30/25LHSqDc1I2O6",
+      "name": "Test User",
+      "plan": "trial",
+      "stripeCustomerId": null,
+      "stripeSubscriptionId": null,
+      "reelsRemaining": 3,
+      "reelsTotal": 0,
+      "trialEndsAt": "2026-12-05T19:52:20.594Z",
+      "subscriptionEndsAt": null,
+      "createdAt": "2026-12-02T19:52:20.594Z"
+    }
+  ],
+  "reels": [],
+  "trendingTopics": [
+    {
+      "id": 1,
+      "title": "Why airplane windows have tiny holes",
+      "category": "Science",
+      "avgViews": 4200000,
+      "trendScore": 95
+    },
+    {
+      "id": 2,
+      "title": "How noise-canceling headphones work",
+      "category": "Tech",
+      "avgViews": 2800000,
+      "trendScore": 88
+    },
+    {
+      "id": 3,
+      "title": "The science behind ASMR tingles",
+      "category": "Psychology",
+      "avgViews": 1900000,
+      "trendScore": 82
+    },
+    {
+      "id": 4,
+      "title": "Why ice is slippery",
+      "category": "Science",
+      "avgViews": 1500000,
+      "trendScore": 78
+    },
+    {
+      "id": 5,
+      "title": "How QR codes store data",
+      "category": "Tech",
+      "avgViews": 1200000,
+      "trendScore": 75
+    },
+    {
+      "id": 6,
+      "title": "Why we get goosebumps",
+      "category": "Biology",
+      "avgViews": 980000,
+      "trendScore": 72
+    },
+    {
+      "id": 7,
+      "title": "How touchscreens know where you tap",
+      "category": "Tech",
+      "avgViews": 850000,
+      "trendScore": 70
+    },
+    {
+      "id": 8,
+      "title": "Why the sky is blue",
+      "category": "Science",
+      "avgViews": 2100000,
+      "trendScore": 85
+    },
+    {
+      "id": 9,
+      "title": "How WiFi works through walls",
+      "category": "Tech",
+      "avgViews": 1600000,
+      "trendScore": 80
+    },
+    {
+      "id": 10,
+      "title": "Why cats always land on their feet",
+      "category": "Animals",
+      "avgViews": 3200000,
+      "trendScore": 90
+    }
+  ]
+}
