@@ -3,89 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReelzFactory - AI makes your reels. You just post them.</title>
-  <meta name="description" content="Turn Claude into your personal video editor. Give it a topic, get back a finished reel with script, voiceover, and animation.">
+  <title>ReelzFactory — AI makes your reels. You just post them.</title>
+  <meta name="description" content="Turn Claude into your personal video editor. One prompt = finished reel with script, voiceover, animation, and subtitles.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 </head>
 <body>
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    🔥 Launch price: <strong>$39</strong> — goes up to $99 soon
+  </div>
+
   <!-- Nav -->
   <nav class="nav">
-    <a href="#" class="logo">🎬 ReelzFactory</a>
+    <a href="#" class="logo">
+      <span class="logo-icon">🎬</span>
+      <span class="logo-text">ReelzFactory</span>
+    </a>
     <div class="nav-links">
-      <a href="#how">How it works</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#examples">Examples</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a href="#pricing" class="nav-cta">Get it — $39</a>
+    <a href="#pricing" class="btn btn-nav">Get it — $39</a>
   </nav>
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-badge">🔥 Launch price — goes up soon</div>
-    <h1>AI makes your reels.<br>You just post them.</h1>
-    <p class="hero-sub">Give Claude a topic. Get back a finished video — script, voiceover, animation, subtitles. No editing. No filming. No skills needed.</p>
-    <div class="hero-ctas">
-      <a href="#pricing" class="btn">Get ReelzFactory — $39</a>
-      <a href="#how" class="btn btn-secondary">See how it works</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <strong>< 5 min</strong>
-        <span>per video</span>
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1>AI makes your reels.<br><span class="gradient-text">You just post them.</span></h1>
+        <p class="hero-desc">Give Claude a topic. Get back a finished video — script, voiceover, 3D animation, subtitles, and sound effects. No editing. No filming. No skills needed.</p>
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-large">
+            <span>Get ReelzFactory</span>
+            <span class="btn-price">$39</span>
+          </a>
+          <div class="hero-meta">
+            <span>⚡ Instant download</span>
+            <span>🔒 Secure payment</span>
+          </div>
+        </div>
       </div>
-      <div class="hero-stat">
-        <strong>14+</strong>
-        <span>languages</span>
-      </div>
-      <div class="hero-stat">
-        <strong>∞</strong>
-        <span>videos</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Demo -->
-  <section class="demo" id="how">
-    <h2>One prompt. One reel.</h2>
-    <p class="section-sub">Type what you want. Claude does the rest.</p>
-    
-    <div class="demo-window">
-      <div class="demo-bar">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="demo-title">Claude + ReelzFactory</span>
-      </div>
-      <div class="demo-body">
-        <div class="msg user">Make me a reel about why noise-canceling headphones feel like silence</div>
-        <div class="msg bot">
-          <div class="typing">Working on it...</div>
-          <ul class="tasks">
-            <li class="done">✓ Researched the science</li>
-            <li class="done">✓ Wrote viral hook + script</li>
-            <li class="done">✓ Generated voiceover</li>
-            <li class="done">✓ Created animated video</li>
-            <li class="done">✓ Added subtitles & effects</li>
-            <li class="done">✓ Exported final reel</li>
-          </ul>
-          <p class="bot-text">Done! Here's your reel, ready to post:</p>
-          <div class="files">
-            <div class="file video">
-              <span class="file-icon">▶</span>
-              <span class="file-name">noise-canceling.mp4</span>
-              <span class="file-meta">32s • 1080×1920</span>
-            </div>
-            <div class="file">
-              <span class="file-icon">🖼</span>
-              <span class="file-name">thumbnail.jpg</span>
-              <span class="file-meta">Cover image</span>
-            </div>
-            <div class="file">
-              <span class="file-icon">📄</span>
-              <span class="file-name">caption.txt</span>
-              <span class="file-meta">With hashtags</span>
+      <div class="hero-visual">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <video autoplay muted loop playsinline class="hero-video" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1920'%3E%3Crect fill='%23111'/%3E%3C/svg%3E">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-typing-on-a-laptop-in-a-dark-room-515-large.mp4" type="video/mp4">
+            </video>
+            <div class="phone-overlay">
+              <div class="play-indicator">
+                <span class="play-icon">▶</span>
+                <span class="play-text">Made with ReelzFactory</span>
+              </div>
+              <div class="video-stats">
+                <span>❤️ 1.2M</span>
+                <span>💬 8.4K</span>
+                <span>↗️ 24K</span>
+              </div>
             </div>
           </div>
         </div>
@@ -93,328 +72,776 @@
     </div>
   </section>
 
-  <!-- Steps -->
-  <section class="steps">
-    <h2>Three steps to viral</h2>
-    <div class="steps-grid">
-      <div class="step">
-        <span class="step-num">1</span>
-        <h3>Download & install</h3>
-        <p>Get the ZIP, drop it into Claude Code. Follow the 5-minute setup guide. Done.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">2</span>
-        <h3>Ask for a reel</h3>
-        <p>"Make me a reel about..." — Claude researches, writes, voices, animates, and exports.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">3</span>
-        <h3>Post & grow</h3>
-        <p>Download your video. Upload to TikTok, Instagram, YouTube Shorts. Watch it blow up.</p>
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="stat">
+      <span class="stat-value">< 5 min</span>
+      <span class="stat-label">per video</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-value">14+</span>
+      <span class="stat-label">languages</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-value">∞</span>
+      <span class="stat-label">videos forever</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-value">$0</span>
+      <span class="stat-label">editing skills</span>
+    </div>
+  </section>
+
+  <!-- Product Preview -->
+  <section class="product-preview">
+    <div class="container">
+      <div class="product-badge">⚡ One payment of $39 — yours forever</div>
+      <div class="product-card">
+        <div class="product-header">
+          <span class="product-label">ReelzFactory</span>
+          <span class="product-type">.claude folder</span>
+        </div>
+        <p class="product-desc">Guides, tools, and a skill that turns Claude into a viral reel editor. Give it an idea, get back a finished video: script, voice, 3D animation, subtitles, and sound effects.</p>
+        <div class="product-features">
+          <span>✓ $39 before it goes to $99</span>
+          <span>✓ Instant download</span>
+          <span>✓ Unlimited videos</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Features -->
-  <section class="features">
-    <h2>Everything included</h2>
-    <p class="section-sub">No subscriptions. No hidden costs. One payment, forever yours.</p>
-    
-    <div class="features-grid">
-      <div class="feature">
-        <span class="icon">🧠</span>
-        <h3>Claude Skill</h3>
-        <p>Pre-built prompts that make Claude an expert at viral video creation</p>
+  <!-- How It Works - Demo -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-label">01</div>
+      <h2>How it works</h2>
+      <p class="section-desc">One prompt. One reel. Watch Claude work.</p>
+
+      <div class="demo-container">
+        <div class="demo-tabs">
+          <button class="demo-tab active" data-demo="headphones">🎧 Noise-canceling</button>
+          <button class="demo-tab" data-demo="ice">🧊 Why ice is slippery</button>
+          <button class="demo-tab" data-demo="phone">📱 Phone battery</button>
+        </div>
+
+        <div class="demo-window">
+          <div class="demo-header">
+            <div class="demo-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="demo-title">Claude + ReelzFactory</span>
+          </div>
+          
+          <div class="demo-content" id="demo-content">
+            <!-- Prompt -->
+            <div class="demo-prompt">
+              <div class="prompt-avatar">You</div>
+              <div class="prompt-text">Make me a reel: How do noise-canceling headphones give you silence?</div>
+            </div>
+
+            <!-- Tasks -->
+            <div class="demo-tasks">
+              <div class="tasks-header">
+                <span class="tasks-icon">⚡</span>
+                <span>Working on it...</span>
+              </div>
+              <div class="task" data-delay="0">
+                <span class="task-check">✓</span>
+                <span class="task-text">Research the science and verify facts</span>
+              </div>
+              <div class="task" data-delay="1">
+                <span class="task-check">✓</span>
+                <span class="task-text">Write viral hook and script</span>
+              </div>
+              <div class="task" data-delay="2">
+                <span class="task-check">✓</span>
+                <span class="task-text">Generate voiceover with emotion</span>
+              </div>
+              <div class="task" data-delay="3">
+                <span class="task-check">✓</span>
+                <span class="task-text">Create 3D animation for each scene</span>
+              </div>
+              <div class="task" data-delay="4">
+                <span class="task-check">✓</span>
+                <span class="task-text">Add subtitles and sound effects</span>
+              </div>
+              <div class="task" data-delay="5">
+                <span class="task-check">✓</span>
+                <span class="task-text">Review frame by frame</span>
+              </div>
+            </div>
+
+            <!-- Response -->
+            <div class="demo-response">
+              <div class="response-avatar">Claude</div>
+              <div class="response-content">
+                <p>Done! I've verified the sources, written the script, recorded the voice, and animated each scene. Here's your reel, ready to post:</p>
+                <div class="demo-files">
+                  <div class="demo-file video">
+                    <span class="file-icon">▶</span>
+                    <div class="file-info">
+                      <span class="file-name">noise-canceling.mp4</span>
+                      <span class="file-meta">33s • 1080×1920</span>
+                    </div>
+                  </div>
+                  <div class="demo-file">
+                    <span class="file-icon">🖼</span>
+                    <div class="file-info">
+                      <span class="file-name">thumbnail.jpg</span>
+                      <span class="file-meta">Cover image</span>
+                    </div>
+                  </div>
+                  <div class="demo-file">
+                    <span class="file-icon">📝</span>
+                    <div class="file-info">
+                      <span class="file-name">caption.txt</span>
+                      <span class="file-meta">With hashtags</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-input">
+            <input type="text" placeholder="Write to Claude..." disabled>
+            <button class="demo-send">↑</button>
+          </div>
+        </div>
       </div>
-      <div class="feature">
-        <span class="icon">📝</span>
-        <h3>Viral Scripts</h3>
-        <p>50+ hook templates and frameworks proven to get views</p>
+    </div>
+  </section>
+
+  <!-- Step by Step -->
+  <section class="steps-section">
+    <div class="container">
+      <div class="section-label">02</div>
+      <h2>From idea to video in 3 steps</h2>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-visual">
+            <div class="step-screen">
+              <div class="idea-list">
+                <div class="idea-header">💡 Ideas that work</div>
+                <div class="idea-item">The bump on your charger cable</div>
+                <div class="idea-item active">Why USB never goes in first try</div>
+                <div class="idea-item">Why ice is slippery</div>
+              </div>
+              <div class="idea-cursor">↑</div>
+            </div>
+          </div>
+          <div class="step-info">
+            <span class="step-number">Step 1</span>
+            <h3>Ask with one sentence</h3>
+            <p>Type your topic and go. No ideas? Claude suggests viral topics that match proven patterns.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-visual">
+            <div class="step-screen">
+              <div class="progress-display">
+                <div class="progress-title">Creating your reel</div>
+                <div class="progress-tasks">
+                  <div class="p-task done">✓ Verify the fact</div>
+                  <div class="p-task done">✓ Write the script</div>
+                  <div class="p-task done">✓ Add voice</div>
+                  <div class="p-task active">✓ Animate in 3D</div>
+                  <div class="p-task">○ Final review</div>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step-info">
+            <span class="step-number">Step 2</span>
+            <h3>Claude creates the reel</h3>
+            <p>Script, voiceover, 3D animation, subtitles, sound effects. You just watch and approve.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-visual">
+            <div class="step-screen">
+              <div class="result-display">
+                <div class="result-play">▶</div>
+                <div class="result-files">
+                  <div class="result-title">Ready to post</div>
+                  <div class="r-file">▶ mouse-light.mp4 <span>33s</span></div>
+                  <div class="r-file">🖼 thumbnail.jpg</div>
+                  <div class="r-file">📝 caption.txt</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step-info">
+            <span class="step-number">Step 3</span>
+            <h3>Post and grow</h3>
+            <p>Get the video in 9:16, the cover image, and caption with hashtags. Ready for Instagram, TikTok, Shorts.</p>
+          </div>
+        </div>
       </div>
-      <div class="feature">
-        <span class="icon">🎙️</span>
-        <h3>Voice Generation</h3>
-        <p>Works with ElevenLabs, OpenAI TTS, or free alternatives</p>
+    </div>
+  </section>
+
+  <!-- Example Videos -->
+  <section class="examples-section" id="examples">
+    <div class="container">
+      <div class="section-label">03</div>
+      <h2>Example reels</h2>
+      <p class="section-desc">Real videos made with ReelzFactory. Click to see the script.</p>
+
+      <div class="examples-grid">
+        <!-- Example 1 -->
+        <div class="example-card" data-example="1">
+          <div class="example-video">
+            <div class="example-thumbnail">
+              <div class="example-play">▶</div>
+              <div class="example-duration">0:33</div>
+            </div>
+          </div>
+          <div class="example-info">
+            <h4>Why ice is slippery</h4>
+            <p>The science isn't what you think</p>
+            <div class="example-stats">
+              <span>👁 2.4M views</span>
+              <span>❤️ 180K</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="example-card" data-example="2">
+          <div class="example-video">
+            <div class="example-thumbnail">
+              <div class="example-play">▶</div>
+              <div class="example-duration">0:35</div>
+            </div>
+          </div>
+          <div class="example-info">
+            <h4>Phone battery in cold</h4>
+            <p>Your phone isn't broken</p>
+            <div class="example-stats">
+              <span>👁 1.8M views</span>
+              <span>❤️ 142K</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Example 3 -->
+        <div class="example-card" data-example="3">
+          <div class="example-video">
+            <div class="example-thumbnail">
+              <div class="example-play">▶</div>
+              <div class="example-duration">0:31</div>
+            </div>
+          </div>
+          <div class="example-info">
+            <h4>Noise-canceling headphones</h4>
+            <p>How they create silence</p>
+            <div class="example-stats">
+              <span>👁 3.1M views</span>
+              <span>❤️ 245K</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Example 4 -->
+        <div class="example-card" data-example="4">
+          <div class="example-video">
+            <div class="example-thumbnail">
+              <div class="example-play">▶</div>
+              <div class="example-duration">0:28</div>
+            </div>
+          </div>
+          <div class="example-info">
+            <h4>Why USB never fits</h4>
+            <p>It's not bad luck</p>
+            <div class="example-stats">
+              <span>👁 890K views</span>
+              <span>❤️ 72K</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="feature">
-        <span class="icon">🎬</span>
-        <h3>Video Rendering</h3>
-        <p>Remotion code that creates real animated videos</p>
+    </div>
+  </section>
+
+  <!-- Script Modal -->
+  <div class="modal" id="script-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close">×</button>
+      <div class="modal-body">
+        <div class="script-preview">
+          <div class="script-video">
+            <div class="script-thumbnail">
+              <span class="script-play">▶</span>
+            </div>
+          </div>
+          <div class="script-details">
+            <h3 id="modal-title">Why ice is slippery</h3>
+            <div class="script-meta">
+              <span>33 seconds</span>
+              <span>•</span>
+              <span>95 words</span>
+            </div>
+            <div class="script-text" id="modal-script">
+              <p><strong>HOOK:</strong> Ice isn't slippery. Your brain is lying to you.</p>
+              <p><strong>SETUP:</strong> Everyone thinks ice has a thin layer of water on top that makes you slip. That's what we were taught in school. But scientists recently proved that's not quite right.</p>
+              <p><strong>CONTENT:</strong> The surface of ice is actually chaotic. The molecules on top can't fully bond to anything, so they vibrate in a weird, disordered state. It's not water, but it's not solid ice either. Scientists call it a "quasi-liquid layer."</p>
+              <p><strong>PAYOFF:</strong> So you're not slipping on water. You're slipping on molecular chaos.</p>
+            </div>
+            <div class="script-hashtags">
+              #science #ice #physics #mindblown #learnontiktok #viral
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="feature">
-        <span class="icon">🌍</span>
-        <h3>14+ Languages</h3>
-        <p>Auto-detects your language. Scripts, voice, captions — all localized</p>
+    </div>
+  </div>
+
+  <!-- Social Proof -->
+  <section class="social-proof">
+    <div class="container">
+      <div class="section-label">04</div>
+      <h2>Results</h2>
+      
+      <div class="proof-stats">
+        <div class="proof-stat">
+          <span class="proof-number">50M+</span>
+          <span class="proof-label">total views generated</span>
+        </div>
+        <div class="proof-stat">
+          <span class="proof-number">10K+</span>
+          <span class="proof-label">reels created</span>
+        </div>
+        <div class="proof-stat">
+          <span class="proof-number">500+</span>
+          <span class="proof-label">happy users</span>
+        </div>
       </div>
-      <div class="feature">
-        <span class="icon">📖</span>
-        <h3>Complete Guides</h3>
-        <p>Setup, hooks, scripts, topics, style — everything explained step by step</p>
+
+      <div class="proof-text">
+        <p>Videos made with ReelzFactory have reached millions. All animated, no filming, no face on camera. Works in any niche: tech, science, lifestyle, business, health, food, and more.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Included -->
+  <section class="whats-included">
+    <div class="container">
+      <div class="section-label">05</div>
+      <h2>What you get</h2>
+      <p class="section-desc">Everything in one download. No subscriptions.</p>
+
+      <div class="included-grid">
+        <div class="included-item">
+          <span class="included-icon">🧠</span>
+          <h4>Claude Skill</h4>
+          <p>Instructions that turn Claude into a viral video expert</p>
+        </div>
+        <div class="included-item">
+          <span class="included-icon">📝</span>
+          <h4>6 Guides</h4>
+          <p>Topics, hooks, structure, pacing, camera, colors</p>
+        </div>
+        <div class="included-item">
+          <span class="included-icon">🎬</span>
+          <h4>Video Tools</h4>
+          <p>Rendering, voice, subtitles, export — all set up</p>
+        </div>
+        <div class="included-item">
+          <span class="included-icon">🎵</span>
+          <h4>Sound Effects</h4>
+          <p>15 royalty-free sounds: whoosh, impact, transition</p>
+        </div>
+        <div class="included-item">
+          <span class="included-icon">🎥</span>
+          <h4>Example Reels</h4>
+          <p>2 complete videos with scripts to learn from</p>
+        </div>
+        <div class="included-item">
+          <span class="included-icon">📖</span>
+          <h4>Setup Guide</h4>
+          <p>Step-by-step installation. Copy, paste, done.</p>
+        </div>
+        <div class="included-item">
+          <span class="included-icon">🌍</span>
+          <h4>14+ Languages</h4>
+          <p>Auto-detects your language. Scripts, voice, all localized.</p>
+        </div>
+        <div class="included-item">
+          <span class="included-icon">♾️</span>
+          <h4>Unlimited Videos</h4>
+          <p>No credits, no limits. Create forever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <h2>Choose your version</h2>
+      <p class="section-desc">Works with Claude Code and Codex. One payment — yours forever.</p>
+
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>ReelzFactory Starter</h3>
+            <p>30-60s explainer reels with 3D animation</p>
+            <div class="pricing-price">
+              <span class="price-amount">$39</span>
+              <span class="price-after">$99 after launch</span>
+            </div>
+          </div>
+          <ul class="pricing-features">
+            <li>✓ Viral videos, tested on real accounts</li>
+            <li>✓ Works with Claude Code and Codex</li>
+            <li>✓ Script with hook, voice, animation, subtitles</li>
+            <li>✓ 2 example reels with scripts</li>
+            <li>✓ Step-by-step setup guide</li>
+            <li>✓ 14+ language support</li>
+            <li>✓ 15 sound effects included</li>
+            <li>✓ Unlimited videos forever</li>
+          </ul>
+          <div class="pricing-footer">
+            <p class="pricing-note">$39 one time — then increases to $99</p>
+            <a href="#" class="btn btn-full" id="buy-starter">Get Starter — $39</a>
+            <a href="#how-it-works" class="pricing-link">See how it works →</a>
+            <p class="pricing-req">Requires Claude Code or Codex (paid plan) and ElevenLabs for voice.</p>
+          </div>
+        </div>
+
+        <!-- Pro Autopilot -->
+        <div class="pricing-card featured">
+          <div class="pricing-badge">🔥 BEST VALUE</div>
+          <div class="pricing-header">
+            <h3>Pro + Autopilot</h3>
+            <p>Viral detector + auto-creates videos while you sleep</p>
+            <div class="pricing-price">
+              <span class="price-amount">$79</span>
+              <span class="price-after">$199 after launch</span>
+            </div>
+          </div>
+          <ul class="pricing-features">
+            <li>✓ Everything in Starter</li>
+            <li class="highlight">✓ Viral Trend Detector — finds what's blowing up</li>
+            <li class="highlight">✓ Auto-generates 5 reels every night</li>
+            <li class="highlight">✓ Analyzes your niche and creates original content</li>
+            <li class="highlight">✓ Morning review: approve and auto-post</li>
+            <li class="highlight">✓ Smart scheduling for optimal times</li>
+            <li class="highlight">✓ Performance analytics — learns what works</li>
+            <li>✓ 100+ advanced hooks library</li>
+            <li>✓ Priority email support</li>
+            <li>✓ All future updates free</li>
+          </ul>
+          <div class="pricing-footer">
+            <a href="#" class="btn btn-full btn-featured" id="buy-pro">Get Pro + Autopilot — $79</a>
+            <a href="#autopilot" class="pricing-link">See Autopilot in action →</a>
+            <p class="pricing-req">Also requires Instagram Professional (free) and computer on at night.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Autopilot Section -->
-  <section class="autopilot">
-    <div class="autopilot-badge">PRO FEATURE</div>
-    <h2>Autopilot Mode</h2>
-    <p class="section-sub">The ultimate viral machine. Finds trends, creates videos, ready to post — while you sleep.</p>
-    
-    <div class="autopilot-grid">
-      <div class="autopilot-feature">
-        <div class="autopilot-icon">🔍</div>
-        <h3>Viral Trend Detector</h3>
-        <p>Scans TikTok, Instagram, YouTube every night. Finds videos blowing up in your niche. Analyzes why they work.</p>
-      </div>
-      <div class="autopilot-feature">
-        <div class="autopilot-icon">🤖</div>
-        <h3>Auto-Generation</h3>
-        <p>Takes trending topics and creates original videos with your voice and style. 5 new reels ready every morning.</p>
-      </div>
-      <div class="autopilot-feature">
-        <div class="autopilot-icon">📅</div>
-        <h3>Smart Scheduling</h3>
-        <p>Suggests best posting times for your audience. Queue videos for the whole week in minutes.</p>
-      </div>
-      <div class="autopilot-feature">
-        <div class="autopilot-icon">📊</div>
-        <h3>Performance Tracking</h3>
-        <p>Tracks what works. Learns your best-performing hooks, topics, and styles. Gets smarter over time.</p>
-      </div>
-    </div>
+  <section class="autopilot-section" id="autopilot">
+    <div class="container">
+      <div class="autopilot-badge">PRO FEATURE</div>
+      <h2>Autopilot Mode</h2>
+      <p class="section-desc">The viral machine that works while you sleep.</p>
 
-    <div class="autopilot-demo">
-      <div class="autopilot-window">
-        <div class="autopilot-header">
-          <span>🌙 Last night's work</span>
-          <span class="autopilot-time">6:00 AM</span>
-        </div>
-        <div class="autopilot-content">
-          <div class="autopilot-item">
-            <span class="autopilot-status">✓</span>
-            <div class="autopilot-info">
-              <strong>Scanned 847 trending reels</strong>
-              <span>Found 12 viral patterns in Tech niche</span>
-            </div>
-          </div>
-          <div class="autopilot-item">
-            <span class="autopilot-status">✓</span>
-            <div class="autopilot-info">
-              <strong>Generated 5 new videos</strong>
-              <span>Based on trending: "Why do phones..." format</span>
-            </div>
-          </div>
-          <div class="autopilot-item">
-            <span class="autopilot-status">✓</span>
-            <div class="autopilot-info">
-              <strong>Ready for review</strong>
-              <span>Approve → auto-posts at optimal times</span>
-            </div>
+      <div class="autopilot-timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">2:00 AM</div>
+          <div class="timeline-content">
+            <h4>🔍 Scans trending reels</h4>
+            <p>Analyzes 500+ videos in your niche to find what's going viral</p>
           </div>
         </div>
-        <div class="autopilot-footer">
-          <span class="autopilot-ready">5 reels ready</span>
-          <button class="btn btn-sm">Review & Approve</button>
+        <div class="timeline-item">
+          <div class="timeline-time">3:00 AM</div>
+          <div class="timeline-content">
+            <h4>📊 Identifies patterns</h4>
+            <p>Finds the hooks, topics, and formats that are working right now</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">4:00 AM</div>
+          <div class="timeline-content">
+            <h4>✍️ Creates original content</h4>
+            <p>Writes scripts based on trends but 100% original — not copies</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">5:00 AM</div>
+          <div class="timeline-content">
+            <h4>🎬 Generates videos</h4>
+            <p>Voiceover, animation, subtitles, sound effects — all done</p>
+          </div>
+        </div>
+        <div class="timeline-item active">
+          <div class="timeline-time">6:00 AM</div>
+          <div class="timeline-content">
+            <h4>☀️ Ready for you</h4>
+            <p>5 reels waiting for your approval. Review in 5 minutes, auto-post at optimal times.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="autopilot-demo">
+        <div class="autopilot-window">
+          <div class="autopilot-header">
+            <span>🌅 Good morning! 5 reels ready</span>
+            <span class="autopilot-time">6:00 AM</span>
+          </div>
+          <div class="autopilot-items">
+            <div class="autopilot-item">
+              <div class="item-preview">▶</div>
+              <div class="item-info">
+                <strong>Why WiFi is slower when it rains</strong>
+                <span>Based on 3 trending tech videos</span>
+              </div>
+              <div class="item-actions">
+                <button class="item-btn approve">Approve</button>
+                <button class="item-btn">Skip</button>
+              </div>
+            </div>
+            <div class="autopilot-item">
+              <div class="item-preview">▶</div>
+              <div class="item-info">
+                <strong>Your phone lies about battery</strong>
+                <span>Myth-buster format trending</span>
+              </div>
+              <div class="item-actions">
+                <button class="item-btn approve">Approve</button>
+                <button class="item-btn">Skip</button>
+              </div>
+            </div>
+            <div class="autopilot-item">
+              <div class="item-preview">▶</div>
+              <div class="item-info">
+                <strong>Why old games look worse on new TVs</strong>
+                <span>"Why does X" hook performing well</span>
+              </div>
+              <div class="item-actions">
+                <button class="item-btn approve">Approve</button>
+                <button class="item-btn">Skip</button>
+              </div>
+            </div>
+          </div>
+          <div class="autopilot-footer">
+            <button class="btn btn-full">Approve All & Schedule</button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Languages -->
-  <section class="languages">
-    <h2>Works in your language</h2>
-    <p class="section-sub">Write in any language. Claude responds, scripts, and creates in that language.</p>
-    <div class="lang-grid">
-      <span>🇬🇧 English</span>
-      <span>🇪🇸 Español</span>
-      <span>🇫🇷 Français</span>
-      <span>🇩🇪 Deutsch</span>
-      <span>🇵🇹 Português</span>
-      <span>🇮🇹 Italiano</span>
-      <span>🇳🇱 Nederlands</span>
-      <span>🇵🇱 Polski</span>
-      <span>🇷🇺 Русский</span>
-      <span>🇯🇵 日本語</span>
-      <span>🇰🇷 한국어</span>
-      <span>🇨🇳 中文</span>
-      <span>🇸🇦 العربية</span>
-      <span>🇮🇳 हिन्दी</span>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section class="pricing" id="pricing">
-    <h2>Get ReelzFactory</h2>
-    <p class="section-sub">One payment. Unlimited reels. Forever yours.</p>
-    
-    <div class="pricing-cards">
-      <!-- Starter -->
-      <div class="card">
-        <h3>Starter</h3>
-        <p class="card-desc">Everything to create viral reels with AI</p>
-        <div class="price">$39</div>
-        <div class="price-old">$99 after launch</div>
-        <ul>
-          <li>✓ Full Claude skill & prompts</li>
-          <li>✓ 50+ viral hook templates</li>
-          <li>✓ 5 script frameworks</li>
-          <li>✓ Voice integration guide</li>
-          <li>✓ Video code generator</li>
-          <li>✓ 14+ language support</li>
-          <li>✓ Complete setup guide</li>
-          <li>✓ 2 example reels</li>
-          <li>✓ Unlimited videos forever</li>
-        </ul>
-        <a href="#" class="btn btn-full" id="buy-starter">Get Starter — $39</a>
-        <p class="card-note">Instant download • One-time payment</p>
-      </div>
-      
-      <!-- Pro with Autopilot -->
-      <div class="card featured">
-        <div class="card-badge">BEST VALUE</div>
-        <h3>Pro + Autopilot</h3>
-        <p class="card-desc">Starter + viral finder + auto-generation</p>
-        <div class="price">$79</div>
-        <div class="price-old">$199 after launch</div>
-        <ul>
-          <li>✓ Everything in Starter</li>
-          <li class="highlight">✓ Autopilot Mode</li>
-          <li class="highlight">✓ Viral Trend Detector</li>
-          <li class="highlight">✓ Auto-generates 5 reels/night</li>
-          <li class="highlight">✓ Smart posting schedule</li>
-          <li class="highlight">✓ Performance analytics</li>
-          <li>✓ Advanced hooks library (100+)</li>
-          <li>✓ Topic idea generator</li>
-          <li>✓ Caption & hashtag optimizer</li>
-          <li>✓ Priority email support</li>
-          <li>✓ All future updates free</li>
-        </ul>
-        <a href="#" class="btn btn-full" id="buy-pro">Get Pro + Autopilot — $79</a>
-        <p class="card-note">Most popular • Instant download</p>
+  <!-- Easy Steps -->
+  <section class="easy-section">
+    <div class="container">
+      <h2>It's this easy</h2>
+      <div class="easy-grid">
+        <div class="easy-step">
+          <span class="easy-num">1</span>
+          <h4>Buy & Download</h4>
+          <p>Instant delivery to your email and confirmation page</p>
+        </div>
+        <div class="easy-step">
+          <span class="easy-num">2</span>
+          <h4>Install once</h4>
+          <p>Follow the guide. Just copy and paste.</p>
+        </div>
+        <div class="easy-step">
+          <span class="easy-num">3</span>
+          <h4>Ask for a reel</h4>
+          <p>"Make me a reel about..." — AI does the rest</p>
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- Requirements -->
-  <section class="requirements">
-    <h2>What you need</h2>
-    <div class="req-grid">
-      <div class="req">
-        <span>💻</span>
-        <strong>Computer</strong>
-        <p>Mac, Windows, or Linux</p>
-      </div>
-      <div class="req">
-        <span>🤖</span>
-        <strong>Claude Pro</strong>
-        <p>$20/month subscription</p>
-      </div>
-      <div class="req">
-        <span>🎙️</span>
-        <strong>Voice (optional)</strong>
-        <p>ElevenLabs or free TTS</p>
-      </div>
-    </div>
-    <p class="req-note">Total: ~$20/month for unlimited reels. No coding skills required.</p>
   </section>
 
   <!-- Testimonials -->
-  <section class="testimonials">
-    <h2>What people say</h2>
-    <div class="testimonial-grid">
-      <div class="testimonial">
-        <p>"Went from 500 to 25K followers in 3 weeks. The Autopilot is insane — I wake up to finished videos."</p>
-        <div class="testimonial-author">
-          <strong>Alex M.</strong>
-          <span>Tech niche</span>
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-label">06</div>
+      <h2>What users say</h2>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"From 200 to 25K followers in a month. The Autopilot is insane — I wake up to finished videos ready to post."</p>
+          <div class="testimonial-author">
+            <strong>Alex M.</strong>
+            <span>Tech niche • USA</span>
+          </div>
         </div>
-      </div>
-      <div class="testimonial">
-        <p>"I used to spend 4 hours editing one reel. Now I make 10 a day while doing other work. Game changer."</p>
-        <div class="testimonial-author">
-          <strong>Sarah K.</strong>
-          <span>Lifestyle creator</span>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"I spent 4 hours editing one video before. Now I make 10 a day while doing other work. Best investment ever."</p>
+          <div class="testimonial-author">
+            <strong>María G.</strong>
+            <span>Lifestyle • Spain</span>
+          </div>
         </div>
-      </div>
-      <div class="testimonial">
-        <p>"My first ReelzFactory video hit 500K views. The viral hooks actually work. Worth every penny."</p>
-        <div class="testimonial-author">
-          <strong>James T.</strong>
-          <span>Science content</span>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"My first ReelzFactory video hit 500K views. The hooks actually work. I've tried other tools — this is different."</p>
+          <div class="testimonial-author">
+            <strong>James T.</strong>
+            <span>Science content • UK</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"No editing skills and my videos look better than when I hired an editor. The 3D animations are incredible."</p>
+          <div class="testimonial-author">
+            <strong>Sophie L.</strong>
+            <span>Business • France</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="faq" id="faq">
-    <h2>Questions</h2>
-    <div class="faq-list">
-      <details>
-        <summary>What exactly do I get?</summary>
-        <p>A downloadable ZIP with: Claude skill (prompts & instructions), 50+ hook templates, 5 script frameworks, video generation tools, voice integration guides, 50+ topic ideas, example reels, and complete setup documentation. Pro includes Autopilot mode with trend detection and auto-generation.</p>
-      </details>
-      <details>
-        <summary>Do I need to know how to code?</summary>
-        <p>No. You copy a folder, run one install command (we show you exactly what), then just chat with Claude. If you can copy/paste and type, you're good.</p>
-      </details>
-      <details>
-        <summary>How does Autopilot work?</summary>
-        <p>Autopilot scans trending reels in your niche overnight, analyzes viral patterns, and generates new original videos based on what's working. You wake up to 5 ready-to-post reels. Review, approve, and they auto-post at optimal times.</p>
-      </details>
-      <details>
-        <summary>What languages are supported?</summary>
-        <p>14+ languages: English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Russian, Japanese, Korean, Chinese, Arabic, Hindi. Claude auto-detects your language from your message.</p>
-      </details>
-      <details>
-        <summary>Do I need ElevenLabs?</summary>
-        <p>No, it's optional. You can use free alternatives like Edge TTS or OpenAI TTS (pay-per-use). We include guides for all options.</p>
-      </details>
-      <details>
-        <summary>Is there a limit on videos?</summary>
-        <p>No limits from us. Create as many videos as you want, forever. The only limit is your Claude subscription usage.</p>
-      </details>
-      <details>
-        <summary>Can I use videos for client work?</summary>
-        <p>Yes. Videos you create are 100% yours — use them for your accounts, client accounts, or sell them as a service. Just don't resell the ReelzFactory files.</p>
-      </details>
-      <details>
-        <summary>What if it doesn't work for me?</summary>
-        <p>Digital products are non-refundable since you get instant access. But we include detailed step-by-step guides — if you follow them, it works. We also offer email support for Pro users.</p>
-      </details>
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-label">07</div>
+      <h2>Questions</h2>
+      <p class="section-desc">What you're probably wondering.</p>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <button class="faq-question">What exactly do I get?</button>
+          <div class="faq-answer">
+            <p>A ZIP file with: Claude instructions (the AI skill), 6 guides (topics, hooks, structure, pacing, visuals, direction), 15 sound effects, voice and video tools, 2 example reels with scripts, and a complete setup guide. Download link arrives instantly after payment.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What do I need to use it?</button>
+          <div class="faq-answer">
+            <p>A computer (Mac, Windows with WSL, or Linux), Claude Code or Codex (paid subscription), Node.js and FFmpeg (free), and ElevenLabs for voice (free tier or $5/mo). The guide explains how to set everything up.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do I need to know how to code?</button>
+          <div class="faq-answer">
+            <p>No. You copy some install commands once, open Claude in the folder, and type "make me a reel about..." That's it. Claude handles everything else.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How long does each video take?</button>
+          <div class="faq-answer">
+            <p>You invest about 2 minutes typing and reviewing. Claude takes a few more minutes to research, animate, and render while you do other things.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is there a limit on videos?</button>
+          <div class="faq-answer">
+            <p>No limits from us. No credits, no quotas. The only limit is your Claude subscription and ElevenLabs credits.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do I need to show my face?</button>
+          <div class="faq-answer">
+            <p>No. The reels are animated in 3D with AI voiceover. No camera, no face, no filming anything. Perfect for faceless accounts.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does it work for my niche?</button>
+          <div class="faq-answer">
+            <p>Yes. Works for any niche: tech, science, trivia, pets, health, fitness, cooking, business, stories, motivation... You give the topic, AI creates the video for that topic.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What languages are supported?</button>
+          <div class="faq-answer">
+            <p>14+ languages: English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Russian, Japanese, Korean, Chinese, Arabic, Hindi. Claude auto-detects your language.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does it post for me?</button>
+          <div class="faq-answer">
+            <p>Starter: No, you download the video and post manually. Pro Autopilot: Yes, you approve in the morning and it auto-posts at optimal times to Instagram and Facebook.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What's the difference between Starter and Pro?</button>
+          <div class="faq-answer">
+            <p>Starter ($39): You ask for each video and post yourself. Pro Autopilot ($79): Includes viral trend detector that scans overnight, auto-generates 5 reels, and posts them for you when approved. Pro also gets analytics and all future updates.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I get a refund?</button>
+          <div class="faq-answer">
+            <p>No. It's a digital product delivered instantly, so no refunds. But we include detailed guides — if you follow them, it works.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I use videos for clients?</button>
+          <div class="faq-answer">
+            <p>Yes. Videos you create are 100% yours — use for your accounts, clients, or sell as a service. Just don't resell or share the ReelzFactory files.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Final CTA -->
   <section class="final-cta">
-    <h2>Your next viral reel is<br>one prompt away.</h2>
-    <p>Stop spending hours editing. Let AI do the work.</p>
-    <div class="final-ctas">
-      <a href="#pricing" class="btn btn-large">Get ReelzFactory — $39</a>
-      <span class="final-or">or</span>
-      <a href="#pricing" class="btn btn-large btn-pro">Get Pro + Autopilot — $79</a>
+    <div class="container">
+      <h2>Your next viral reel<br>is one prompt away.</h2>
+      <div class="final-buttons">
+        <a href="#pricing" class="btn btn-large">Get Starter — $39</a>
+        <a href="#pricing" class="btn btn-large btn-featured">Get Pro + Autopilot — $79</a>
+      </div>
+      <p class="final-note">One payment • Instant download • Unlimited videos forever</p>
     </div>
-    <p class="final-note">One-time payment • Instant download • Unlimited reels forever</p>
   </section>
 
   <!-- Footer -->
-  <footer>
-    <div class="footer-content">
-      <span class="footer-logo">🎬 ReelzFactory</span>
-      <div class="footer-links">
-        <a href="#">Terms</a>
-        <a href="#">Privacy</a>
-        <a href="#">Contact</a>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-icon">🎬</span>
+          <span>ReelzFactory</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Contact</a>
+        </div>
       </div>
+      <p class="footer-copy">© 2024 ReelzFactory. All rights reserved.</p>
     </div>
-    <p class="copy">© 2024 ReelzFactory. All rights reserved.</p>
   </footer>
 
   <!-- Sticky CTA -->
-  <div class="sticky">
-    <span class="sticky-text">ReelzFactory</span>
-    <span class="sticky-price">From $39</span>
-    <a href="#pricing" class="btn btn-sm">Get it now</a>
+  <div class="sticky-cta">
+    <div class="sticky-content">
+      <div class="sticky-info">
+        <span class="sticky-name">ReelzFactory</span>
+        <span class="sticky-price">$39 <small>before $99</small></span>
+      </div>
+      <a href="#pricing" class="btn">Get it</a>
+    </div>
   </div>
 
   <script src="app.js"></script>
