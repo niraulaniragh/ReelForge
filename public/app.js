@@ -1,257 +1,216 @@
-/* ReelzFactory - Interactive Landing Page */
+// ReelzFactory - Interactive JavaScript
 
 document.addEventListener('DOMContentLoaded', () => {
-  initNavScroll();
-  initStickyCTA();
+  // Initialize all modules
+  initNavbar();
   initDemo();
-  initDemoTabs();
-  initExamples();
   initFAQ();
-  initBuyButtons();
-  initScrollAnimations();
+  initModals();
+  initAnimations();
 });
 
-/* Nav Scroll Effect */
-function initNavScroll() {
-  const nav = document.querySelector('.nav');
+// ==========================================
+// NAVBAR
+// ==========================================
+function initNavbar() {
+  const navbar = document.querySelector('.navbar');
+  
+  // Scroll effect
   window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 50);
-  });
-}
-
-/* Sticky CTA */
-function initStickyCTA() {
-  const sticky = document.querySelector('.sticky-cta');
-  const hero = document.querySelector('.hero');
-  
-  if (!sticky || !hero) return;
-  
-  const observer = new IntersectionObserver(([entry]) => {
-    sticky.classList.toggle('visible', !entry.isIntersecting);
-  }, { threshold: 0, rootMargin: '-200px' });
-  
-  observer.observe(hero);
-}
-
-/* Demo Animation */
-function initDemo() {
-  const demoSection = document.querySelector('.demo-container');
-  if (!demoSection) return;
-  
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      runDemoAnimation();
-      observer.unobserve(entry.target);
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
     }
-  }, { threshold: 0.3 });
-  
-  observer.observe(demoSection);
-}
-
-function runDemoAnimation() {
-  const tasks = document.querySelectorAll('.task');
-  const response = document.querySelector('.demo-response');
-  
-  tasks.forEach((task, i) => {
-    setTimeout(() => {
-      task.classList.add('visible', 'done');
-    }, i * 500);
   });
   
-  setTimeout(() => {
-    response.classList.add('visible');
-  }, tasks.length * 500 + 300);
-}
-
-/* Demo Tabs */
-function initDemoTabs() {
-  const tabs = document.querySelectorAll('.demo-tab');
-  
-  const demos = {
-    headphones: {
-      prompt: "Make me a reel: How do noise-canceling headphones give you silence?",
-      tasks: [
-        "Research the science and verify facts",
-        "Write viral hook and script",
-        "Generate voiceover with emotion",
-        "Create 3D animation for each scene",
-        "Add subtitles and sound effects",
-        "Review frame by frame"
-      ],
-      files: [
-        { name: "noise-canceling.mp4", meta: "33s • 1080×1920", type: "video" },
-        { name: "thumbnail.jpg", meta: "Cover image", type: "image" },
-        { name: "caption.txt", meta: "With hashtags", type: "text" }
-      ]
-    },
-    ice: {
-      prompt: "Make me a reel: Why is ice actually slippery?",
-      tasks: [
-        "Research molecular physics of ice",
-        "Write myth-busting hook and script",
-        "Generate curious voiceover tone",
-        "Animate ice molecules in 3D",
-        "Add subtitles and whoosh effects",
-        "Final quality review"
-      ],
-      files: [
-        { name: "ice-slippery.mp4", meta: "31s • 1080×1920", type: "video" },
-        { name: "thumbnail.jpg", meta: "Cover image", type: "image" },
-        { name: "caption.txt", meta: "With hashtags", type: "text" }
-      ]
-    },
-    phone: {
-      prompt: "Make me a reel: Why does my phone die faster in cold weather?",
-      tasks: [
-        "Research battery chemistry",
-        "Write relatable hook and script",
-        "Generate explanatory voiceover",
-        "Animate battery and ion flow",
-        "Add subtitles and transitions",
-        "Review and optimize"
-      ],
-      files: [
-        { name: "phone-cold.mp4", meta: "35s • 1080×1920", type: "video" },
-        { name: "thumbnail.jpg", meta: "Cover image", type: "image" },
-        { name: "caption.txt", meta: "With hashtags", type: "text" }
-      ]
-    }
-  };
-  
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const demoKey = tab.dataset.demo;
-      const demo = demos[demoKey];
-      
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      
-      updateDemo(demo);
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        const offset = 80;
+        const position = target.offsetTop - offset;
+        window.scrollTo({
+          top: position,
+          behavior: 'smooth'
+        });
+      }
     });
   });
 }
 
-function updateDemo(demo) {
-  const promptText = document.querySelector('.prompt-text');
-  const tasksContainer = document.querySelector('.demo-tasks');
-  const filesContainer = document.querySelector('.demo-files');
-  const response = document.querySelector('.demo-response');
+// ==========================================
+// INTERACTIVE DEMO
+// ==========================================
+function initDemo() {
+  const tabs = document.querySelectorAll('.demo-tab');
+  const panels = document.querySelectorAll('.demo-panel');
   
-  // Reset
-  response.classList.remove('visible');
-  
-  // Update prompt
-  promptText.textContent = demo.prompt;
-  
-  // Update tasks
-  const tasksHTML = `
-    <div class="tasks-header">
-      <span class="tasks-icon">⚡</span>
-      <span>Working on it...</span>
-    </div>
-    ${demo.tasks.map((task, i) => `
-      <div class="task" data-delay="${i}">
-        <span class="task-check">✓</span>
-        <span class="task-text">${task}</span>
-      </div>
-    `).join('')}
-  `;
-  tasksContainer.innerHTML = tasksHTML;
-  
-  // Update files
-  filesContainer.innerHTML = demo.files.map(file => `
-    <div class="demo-file ${file.type === 'video' ? 'video' : ''}">
-      <span class="file-icon">${file.type === 'video' ? '▶' : file.type === 'image' ? '🖼' : '📝'}</span>
-      <div class="file-info">
-        <span class="file-name">${file.name}</span>
-        <span class="file-meta">${file.meta}</span>
-      </div>
-    </div>
-  `).join('');
-  
-  // Run animation
-  setTimeout(runDemoAnimation, 100);
-}
-
-/* Examples & Modal */
-function initExamples() {
-  const examples = document.querySelectorAll('.example-card');
-  const modal = document.getElementById('script-modal');
-  const modalClose = modal?.querySelector('.modal-close');
-  const modalBackdrop = modal?.querySelector('.modal-backdrop');
-  const modalTitle = document.getElementById('modal-title');
-  const modalScript = document.getElementById('modal-script');
-  
-  const scripts = {
-    1: {
-      title: "Why ice is slippery",
-      script: `<p><strong>HOOK:</strong> Ice isn't slippery. Your brain is lying to you.</p>
-<p><strong>SETUP:</strong> Everyone thinks ice has a thin layer of water on top that makes you slip. That's what we were taught in school. But scientists recently proved that's not quite right.</p>
-<p><strong>CONTENT:</strong> The surface of ice is actually chaotic. The molecules on top can't fully bond to anything, so they vibrate in a weird, disordered state. It's not water, but it's not solid ice either. Scientists call it a "quasi-liquid layer."</p>
-<p><strong>PAYOFF:</strong> So you're not slipping on water. You're slipping on molecular chaos.</p>`
-    },
-    2: {
-      title: "Phone battery in cold weather",
-      script: `<p><strong>HOOK:</strong> Your phone isn't broken. The cold is stealing your battery.</p>
-<p><strong>SETUP:</strong> Ever notice your phone goes from 50% to dead the moment it gets cold? Here's why that happens.</p>
-<p><strong>CONTENT:</strong> Your battery is basically a chemical reaction. Lithium ions flow between two ends, creating power. But cold temperatures slow down chemistry. The ions move sluggishly, like honey in a freezer. Your phone thinks "slow ions = no power" and shuts down to protect itself.</p>
-<p><strong>PAYOFF:</strong> The battery isn't actually dead. Warm it up, and those missing percentages come right back. Your phone's not dying — it's just hibernating.</p>`
-    },
-    3: {
-      title: "Noise-canceling headphones",
-      script: `<p><strong>HOOK:</strong> Your headphones don't block sound. They create silence.</p>
-<p><strong>SETUP:</strong> Noise-canceling feels like magic. Put them on and the world disappears. But how?</p>
-<p><strong>CONTENT:</strong> Inside your headphones are tiny microphones constantly listening to outside noise. A processor analyzes each sound wave and creates an exact opposite wave. When these waves meet, they cancel each other out. It's called destructive interference. Your headphones are literally fighting sound with sound.</p>
-<p><strong>PAYOFF:</strong> So you're not hearing silence. You're hearing noise being erased in real-time, 48,000 times per second.</p>`
-    },
-    4: {
-      title: "Why USB never fits first try",
-      script: `<p><strong>HOOK:</strong> USB never fits the first time. And it's not bad luck.</p>
-<p><strong>SETUP:</strong> You try one way. Wrong. Flip it. Wrong again. Third try works. Why does this happen?</p>
-<p><strong>CONTENT:</strong> USB-A ports are almost symmetrical — but not quite. The difference is tiny: just the position of the plastic piece inside. Your brain can't see this detail, so it guesses. And humans are terrible at 50/50 guesses. Studies show we actually fail more than 50% of the time due to something called the "USB uncertainty effect."</p>
-<p><strong>PAYOFF:</strong> This is why USB-C exists. It works both ways. The engineers finally admitted defeat.</p>`
-    }
-  };
-  
-  examples.forEach(card => {
-    card.addEventListener('click', () => {
-      const id = card.dataset.example;
-      const data = scripts[id];
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const targetPanel = tab.dataset.panel;
       
-      if (data && modal) {
-        modalTitle.textContent = data.title;
-        modalScript.innerHTML = data.script;
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+      // Update tabs
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      
+      // Update panels
+      panels.forEach(p => p.classList.remove('active'));
+      document.getElementById(targetPanel).classList.add('active');
+      
+      // Reset and play animation for the new panel
+      if (targetPanel === 'panel-create') {
+        resetAndPlayCreateDemo();
+      } else if (targetPanel === 'panel-tasks') {
+        resetAndPlayTasksDemo();
       }
     });
   });
   
-  function closeModal() {
-    modal?.classList.remove('active');
-    document.body.style.overflow = '';
+  // Demo input
+  const demoInput = document.querySelector('.demo-input');
+  const demoSubmit = document.querySelector('.demo-submit');
+  
+  if (demoSubmit) {
+    demoSubmit.addEventListener('click', () => {
+      const topic = demoInput.value.trim() || 'morning routine hacks';
+      playCreateDemo(topic);
+    });
+    
+    demoInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        demoSubmit.click();
+      }
+    });
   }
   
-  modalClose?.addEventListener('click', closeModal);
-  modalBackdrop?.addEventListener('click', closeModal);
+  // Initialize first demo
+  setTimeout(() => {
+    resetAndPlayCreateDemo();
+  }, 500);
+}
+
+function resetAndPlayCreateDemo() {
+  const chatArea = document.getElementById('demo-chat');
+  if (!chatArea) return;
   
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+  chatArea.innerHTML = '';
+  
+  const messages = [
+    { type: 'user', text: 'Create a viral reel about morning routine hacks', delay: 0 },
+    { type: 'ai', text: 'Got it! I\'ll create a 30-second hook-based reel about morning routines. Analyzing viral patterns in this niche...', delay: 1000 },
+    { type: 'ai', text: '✨ Done! Your reel script is ready:\n\n🎬 Hook: "Stop ruining your mornings with these 3 mistakes..."\n📱 Format: Quick cuts, 5 scenes\n⏱️ Duration: 28 seconds\n🎵 Music: Upbeat, trending audio', delay: 3000 }
+  ];
+  
+  messages.forEach((msg, index) => {
+    setTimeout(() => {
+      addChatMessage(chatArea, msg.type, msg.text);
+    }, msg.delay);
   });
 }
 
-/* FAQ Accordion */
+function playCreateDemo(topic) {
+  const chatArea = document.getElementById('demo-chat');
+  if (!chatArea) return;
+  
+  chatArea.innerHTML = '';
+  
+  const messages = [
+    { type: 'user', text: `Create a viral reel about ${topic}`, delay: 0 },
+    { type: 'ai', text: `Analyzing "${topic}" for viral potential. Checking trending formats, hooks, and engagement patterns...`, delay: 800 },
+    { type: 'ai', text: `✨ Script generated!\n\n🎬 Hook: "Nobody talks about this ${topic} secret..."\n📱 Format: Story-driven, 6 scenes\n⏱️ Duration: 32 seconds\n🔥 Viral score: 87/100`, delay: 2500 }
+  ];
+  
+  messages.forEach((msg, index) => {
+    setTimeout(() => {
+      addChatMessage(chatArea, msg.type, msg.text);
+    }, msg.delay);
+  });
+}
+
+function addChatMessage(container, type, text) {
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  
+  const avatar = document.createElement('div');
+  avatar.className = `chat-avatar ${type}`;
+  avatar.textContent = type === 'user' ? '👤' : '🤖';
+  
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-bubble';
+  bubble.innerHTML = `<p>${text.replace(/\n/g, '<br>')}</p>`;
+  
+  msgDiv.appendChild(avatar);
+  msgDiv.appendChild(bubble);
+  container.appendChild(msgDiv);
+  
+  // Scroll to bottom
+  container.scrollTop = container.scrollHeight;
+}
+
+function resetAndPlayTasksDemo() {
+  const tasks = document.querySelectorAll('.task-item');
+  
+  // Reset all tasks
+  tasks.forEach(task => {
+    task.classList.remove('completed', 'active');
+    const icon = task.querySelector('.task-icon');
+    if (icon) icon.textContent = '';
+    const status = task.querySelector('.task-status');
+    if (status) status.textContent = 'Pending';
+  });
+  
+  // Animate tasks one by one
+  tasks.forEach((task, index) => {
+    setTimeout(() => {
+      // Set previous task as completed
+      if (index > 0) {
+        const prevTask = tasks[index - 1];
+        prevTask.classList.remove('active');
+        prevTask.classList.add('completed');
+        const prevIcon = prevTask.querySelector('.task-icon');
+        if (prevIcon) prevIcon.textContent = '✓';
+        const prevStatus = prevTask.querySelector('.task-status');
+        if (prevStatus) prevStatus.textContent = 'Done';
+      }
+      
+      // Set current task as active
+      task.classList.add('active');
+      const status = task.querySelector('.task-status');
+      if (status) status.textContent = 'Running';
+    }, index * 1500);
+  });
+  
+  // Complete last task
+  setTimeout(() => {
+    const lastTask = tasks[tasks.length - 1];
+    lastTask.classList.remove('active');
+    lastTask.classList.add('completed');
+    const lastIcon = lastTask.querySelector('.task-icon');
+    if (lastIcon) lastIcon.textContent = '✓';
+    const lastStatus = lastTask.querySelector('.task-status');
+    if (lastStatus) lastStatus.textContent = 'Done';
+  }, tasks.length * 1500);
+}
+
+// ==========================================
+// FAQ ACCORDION
+// ==========================================
 function initFAQ() {
   const faqItems = document.querySelectorAll('.faq-item');
   
   faqItems.forEach(item => {
     const question = item.querySelector('.faq-question');
     
-    question?.addEventListener('click', () => {
+    question.addEventListener('click', () => {
       const isActive = item.classList.contains('active');
       
+      // Close all others
       faqItems.forEach(i => i.classList.remove('active'));
       
+      // Toggle current
       if (!isActive) {
         item.classList.add('active');
       }
@@ -259,65 +218,238 @@ function initFAQ() {
   });
 }
 
-/* Buy Buttons */
-function initBuyButtons() {
-  const starterBtn = document.getElementById('buy-starter');
-  const proBtn = document.getElementById('buy-pro');
+// ==========================================
+// MODALS
+// ==========================================
+function initModals() {
+  // Example card scripts
+  const exampleScripts = {
+    'finance': {
+      title: 'Finance: 5 Money Mistakes',
+      hook: "You're literally throwing away $500 a month and you don't even know it...",
+      body: "Mistake #1: Keeping all your money in a checking account earning 0.01%\n\nMistake #2: Paying for subscriptions you forgot about\n\nMistake #3: Not using cashback on purchases you're already making\n\nMistake #4: Waiting to invest until you 'have enough'\n\nMistake #5: Not negotiating your bills - yes, you can do that",
+      cta: "Save this before it gets buried. Which mistake were you making?",
+      duration: "32 seconds",
+      format: "Quick cuts with text overlay"
+    },
+    'fitness': {
+      title: 'Fitness: Why You\'re Not Losing Fat',
+      hook: "I lost 30 pounds in 3 months by STOPPING these 3 things...",
+      body: "Thing #1: Stopped doing endless cardio. Switched to 20-minute strength sessions.\n\nThing #2: Stopped eating 'diet food'. Started eating real, whole foods I actually enjoy.\n\nThing #3: Stopped weighing myself daily. Started taking progress photos weekly.\n\nThe scale lies. Your reflection doesn't.",
+      cta: "Follow for more fat loss tips that actually work. Drop a 🔥 if this helped!",
+      duration: "28 seconds",
+      format: "Before/after + talking head"
+    },
+    'productivity': {
+      title: 'Productivity: Morning Routine',
+      hook: "Stop ruining your mornings with these 3 mistakes...",
+      body: "Mistake #1: Checking your phone first thing. You're starting the day reactive, not proactive.\n\nMistake #2: Skipping breakfast to 'save time'. Your brain needs fuel.\n\nMistake #3: No morning routine at all. Even 10 minutes of structure changes everything.\n\nMy routine: Water, 5-minute stretch, 3 priorities for the day. Done.",
+      cta: "What's your morning routine? Comment below 👇",
+      duration: "30 seconds",
+      format: "Day-in-the-life style"
+    },
+    'motivation': {
+      title: 'Motivation: Success Mindset',
+      hook: "The harsh truth about success nobody tells you...",
+      body: "It's not about working harder. Everyone works hard.\n\nIt's not about being smarter. Plenty of smart people are broke.\n\nIt's about doing the boring stuff consistently when nobody's watching.\n\nThe gym at 6am. The book instead of Netflix. The savings instead of the new shoes.\n\nSuccess is built in silence.",
+      cta: "Save this for when you need a reminder. You've got this. 💪",
+      duration: "26 seconds",
+      format: "Text on screen + music"
+    }
+  };
   
-  starterBtn?.addEventListener('click', (e) => {
-    e.preventDefault();
-    // Replace with your payment link
-    alert('🎬 Starter — $39\n\nPayment integration coming soon!\n\nThis will redirect to Stripe/Gumroad checkout.');
+  // Add click listeners to example cards
+  const exampleCards = document.querySelectorAll('.example-card');
+  exampleCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const niche = card.dataset.niche;
+      if (exampleScripts[niche]) {
+        openScriptModal(exampleScripts[niche]);
+      }
+    });
   });
   
-  proBtn?.addEventListener('click', (e) => {
-    e.preventDefault();
-    alert('🚀 Pro + Autopilot — $79\n\nPayment integration coming soon!\n\nThis will redirect to Stripe/Gumroad checkout.');
+  // Close modal on overlay click
+  document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('modal-overlay')) {
+      closeModal();
+    }
+    if (e.target.classList.contains('modal-close')) {
+      closeModal();
+    }
+  });
+  
+  // Close on escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+    }
   });
 }
 
-/* Scroll Animations */
-function initScrollAnimations() {
-  const animatedElements = document.querySelectorAll(
-    '.step-card, .example-card, .included-item, .pricing-card, .testimonial-card, .easy-step'
-  );
+function openScriptModal(script) {
+  // Remove existing modal if any
+  const existing = document.querySelector('.modal-overlay');
+  if (existing) existing.remove();
+  
+  // Create modal
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  
+  overlay.innerHTML = `
+    <div class="modal">
+      <div class="modal-header">
+        <h3>${script.title}</h3>
+        <button class="modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="script-content">
+          <div class="script-section">
+            <div class="script-label">🎬 Hook (First 3 seconds)</div>
+            <div class="script-text">"${script.hook}"</div>
+          </div>
+          <div class="script-section">
+            <div class="script-label">📝 Body</div>
+            <div class="script-text">${script.body.replace(/\n/g, '<br>')}</div>
+          </div>
+          <div class="script-section">
+            <div class="script-label">📢 Call-to-Action</div>
+            <div class="script-text">"${script.cta}"</div>
+          </div>
+          <div class="script-section" style="display: flex; gap: 2rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <div>
+              <div class="script-label">⏱️ Duration</div>
+              <div class="script-text">${script.duration}</div>
+            </div>
+            <div>
+              <div class="script-label">🎥 Format</div>
+              <div class="script-text">${script.format}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(overlay);
+  
+  // Trigger animation
+  requestAnimationFrame(() => {
+    overlay.classList.add('active');
+  });
+  
+  // Prevent body scroll
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  const overlay = document.querySelector('.modal-overlay');
+  if (overlay) {
+    overlay.classList.remove('active');
+    setTimeout(() => {
+      overlay.remove();
+      document.body.style.overflow = '';
+    }, 300);
+  }
+}
+
+// ==========================================
+// SCROLL ANIMATIONS
+// ==========================================
+function initAnimations() {
+  // Intersection Observer for reveal animations
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1
+  };
   
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+    entries.forEach(entry => {
       if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }, i * 50);
+        entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  }, observerOptions);
   
-  animatedElements.forEach(el => {
+  // Add reveal class to elements
+  const revealElements = document.querySelectorAll(
+    '.step-card, .example-card, .pricing-card, .autopilot-feature, .faq-item'
+  );
+  
+  revealElements.forEach((el, index) => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(30px)';
-    el.style.transition = 'all 0.5s ease';
+    el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
     observer.observe(el);
   });
+  
+  // Add visible state styles
+  const style = document.createElement('style');
+  style.textContent = `
+    .step-card.visible,
+    .example-card.visible,
+    .pricing-card.visible,
+    .autopilot-feature.visible,
+    .faq-item.visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+  `;
+  document.head.appendChild(style);
+  
+  // Timeline animation for Autopilot section
+  const timelineItems = document.querySelectorAll('.timeline-item');
+  let currentTimelineItem = 0;
+  
+  function animateTimeline() {
+    if (timelineItems.length === 0) return;
+    
+    timelineItems.forEach(item => item.classList.remove('active'));
+    timelineItems[currentTimelineItem].classList.add('active');
+    
+    currentTimelineItem = (currentTimelineItem + 1) % timelineItems.length;
+  }
+  
+  // Start timeline animation when section is visible
+  const autopilotSection = document.querySelector('.autopilot-section');
+  if (autopilotSection) {
+    const timelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateTimeline();
+          setInterval(animateTimeline, 3000);
+          timelineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    
+    timelineObserver.observe(autopilotSection);
+  }
 }
 
-/* Smooth Scroll */
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const targetId = this.getAttribute('href');
-    if (targetId === '#') return;
-    
-    const target = document.querySelector(targetId);
-    if (target) {
-      e.preventDefault();
-      const offset = 100;
-      const position = target.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top: position, behavior: 'smooth' });
-    }
-  });
-});
+// ==========================================
+// UTILITY FUNCTIONS
+// ==========================================
+function formatNumber(num) {
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(1) + 'M';
+  }
+  if (num >= 1000) {
+    return (num / 1000).toFixed(1) + 'K';
+  }
+  return num.toString();
+}
 
-/* Console */
-console.log('%c🎬 ReelzFactory', 'font-size: 24px; font-weight: bold; color: #a855f7;');
-console.log('%cAI makes your reels. You just post them.', 'font-size: 14px; color: #a1a1aa;');
+// Throttle function for performance
+function throttle(func, limit) {
+  let inThrottle;
+  return function(...args) {
+    if (!inThrottle) {
+      func.apply(this, args);
+      inThrottle = true;
+      setTimeout(() => inThrottle = false, limit);
+    }
+  };
+}

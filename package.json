@@ -1,15 +1,11 @@
 {
-  "name": "reelforge-landing",
+  "name": "reelzfactory",
   "version": "1.0.0",
-  "description": "ReelForge - Your AI makes the reels. You just upload them.",
+  "description": "ReelzFactory - AI makes your reels. You just post them.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node server.js"
   },
-  "keywords": ["reelforge", "ai", "video", "reels"],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "express": "^4.18.2"
   }
