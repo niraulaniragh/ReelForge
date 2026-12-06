@@ -926,3 +926,35 @@
   width: 20px;
   height: 20px;
 }
+
+/* Blocked Overlay */
+.blocked-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.blocked-overlay.show {
+  display: flex;
+}
+
+.blocked-content {
+  text-align: center;
+  padding: var(--space-2xl);
+}
+
+.blocked-content h2 {
+  font-size: 2rem;
+  margin-bottom: var(--space-md);
+  color: var(--error);
+}
+
+.blocked-content p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+}

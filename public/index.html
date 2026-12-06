@@ -15,6 +15,29 @@
   <script defer data-domain="reelforge.ai" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookie-banner">
+    <div class="cookie-content">
+      <div class="cookie-text">
+        <h3>🍪 Cookies & Terms</h3>
+        <p>We use cookies to keep you logged in and improve your experience. By continuing, you agree to our <a href="/terms.html" target="_blank">Terms of Service</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</p>
+      </div>
+      <div class="cookie-actions">
+        <button class="btn btn-primary" id="accept-cookies">Accept & Continue</button>
+        <button class="btn btn-secondary" id="reject-cookies">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blocked Overlay (shown if cookies rejected) -->
+  <div class="blocked-overlay" id="blocked-overlay">
+    <div class="blocked-content">
+      <h2>Access Denied</h2>
+      <p>You must accept our Terms of Service and Cookie Policy to use ReelForge.</p>
+      <button class="btn btn-primary" id="reconsider-cookies">I Changed My Mind</button>
+    </div>
+  </div>
+
   <!-- Navigation -->
   <nav class="navbar">
     <div class="container nav-container">

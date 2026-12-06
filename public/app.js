@@ -8,6 +8,7 @@ const API_URL = '';
 
 // Wait for DOM to be ready
 document.addEventListener('DOMContentLoaded', function() {
+  initCookieConsent();
   initMobileMenu();
   initPricingToggle();
   initSmoothScroll();
@@ -18,6 +19,64 @@ document.addEventListener('DOMContentLoaded', function() {
   initAnimations();
   checkAuthState();
 });
+
+/* ----------------------------------------
+   Cookie Consent
+   ---------------------------------------- */
+function initCookieConsent() {
+  const banner = document.getElementById('cookie-banner');
+  const blockedOverlay = document.getElementById('blocked-overlay');
+  const acceptBtn = document.getElementById('accept-cookies');
+  const rejectBtn = document.getElementById('reject-cookies');
+  const reconsiderBtn = document.getElementById('reconsider-cookies');
+  
+  if (!banner) return;
+  
+  // Check if user already made a choice
+  const consent = localStorage.getItem('reelforge_cookie_consent');
+  
+  if (consent === 'accepted') {
+    banner.classList.add('hidden');
+    return;
+  } else if (consent === 'rejected') {
+    banner.classList.add('hidden');
+    blockedOverlay.classList.add('show');
+    return;
+  }
+  
+  // Show banner after a short delay
+  setTimeout(() => {
+    banner.classList.add('show');
+  }, 1000);
+  
+  // Accept cookies
+  acceptBtn?.addEventListener('click', () => {
+    localStorage.setItem('reelforge_cookie_consent', 'accepted');
+    banner.classList.remove('show');
+    setTimeout(() => banner.classList.add('hidden'), 300);
+    showToast('Welcome to ReelForge! 🎉', 'success');
+  });
+  
+  // Reject cookies
+  rejectBtn?.addEventListener('click', () => {
+    localStorage.setItem('reelforge_cookie_consent', 'rejected');
+    banner.classList.remove('show');
+    setTimeout(() => {
+      banner.classList.add('hidden');
+      blockedOverlay.classList.add('show');
+    }, 300);
+  });
+  
+  // Reconsider (from blocked screen)
+  reconsiderBtn?.addEventListener('click', () => {
+    localStorage.removeItem('reelforge_cookie_consent');
+    blockedOverlay.classList.remove('show');
+    setTimeout(() => {
+      banner.classList.remove('hidden');
+      banner.classList.add('show');
+    }, 100);
+  });
+}
 
 /* ----------------------------------------
    API Helper

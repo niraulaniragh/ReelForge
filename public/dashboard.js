@@ -10,6 +10,16 @@ const API_URL = '';
 let currentUser = null;
 
 document.addEventListener('DOMContentLoaded', async function() {
+  // Check cookie consent first
+  const consent = localStorage.getItem('reelforge_cookie_consent');
+  if (consent !== 'accepted') {
+    const blockedOverlay = document.getElementById('blocked-overlay');
+    if (blockedOverlay) {
+      blockedOverlay.classList.add('show');
+    }
+    return; // Don't load dashboard
+  }
+  
   // Check authentication
   const isAuth = await checkAuth();
   if (!isAuth) {
