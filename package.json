@@ -1,26 +1,16 @@
 {
-  "name": "reelforge",
+  "name": "reelforge-landing",
   "version": "1.0.0",
-  "description": "AI-powered viral reel creation platform",
+  "description": "ReelForge - Your AI makes the reels. You just upload them.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "node server.js"
   },
+  "keywords": ["reelforge", "ai", "video", "reels"],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0",
-    "@elevenlabs/elevenlabs-js": "^2.81.0",
-    "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "dotenv": "^16.3.1",
-    "elevenlabs": "^1.59.0",
-    "express": "^4.18.2",
-    "express-session": "^1.17.3",
-    "helmet": "^7.1.0",
-    "stripe": "^14.8.0",
-    "uuid": "^9.0.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.0.2"
+    "express": "^4.18.2"
   }
 }

@@ -3,695 +3,380 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReelForge — AI Video Automation for Viral Reels</title>
-  <meta name="description" content="Create viral 3D explainer videos automatically. AI writes scripts, generates voiceovers, animates in 3D, adds captions. Try free for 3 days.">
+  <title>ReelForge - Your AI makes the reels. You just upload them.</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%236366f1'/><path d='M35 25 L75 50 L35 75Z' fill='white'/></svg>">
-  
-  <!-- Analytics -->
-  <script defer data-domain="reelforge.ai" src="https://plausible.io/js/script.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 </head>
 <body>
-  <!-- Cookie Consent Banner -->
-  <div class="cookie-banner" id="cookie-banner">
-    <div class="cookie-content">
-      <div class="cookie-text">
-        <h3>🍪 Cookies & Terms</h3>
-        <p>We use cookies to keep you logged in and improve your experience. By continuing, you agree to our <a href="/terms.html" target="_blank">Terms of Service</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</p>
-      </div>
-      <div class="cookie-actions">
-        <button class="btn btn-primary" id="accept-cookies">Accept & Continue</button>
-        <button class="btn btn-secondary" id="reject-cookies">Reject</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Blocked Overlay (shown if cookies rejected) -->
-  <div class="blocked-overlay" id="blocked-overlay">
-    <div class="blocked-content">
-      <h2>Access Denied</h2>
-      <p>You must accept our Terms of Service and Cookie Policy to use ReelForge.</p>
-      <button class="btn btn-primary" id="reconsider-cookies">I Changed My Mind</button>
-    </div>
-  </div>
-
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container nav-container">
-      <a href="/" class="logo">
-        <div class="logo-mark">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="10" fill="url(#logo-gradient)"/>
-            <path d="M15 12L29 20L15 28V12Z" fill="white"/>
-            <defs>
-              <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
-                <stop offset="0%" stop-color="#6366f1"/>
-                <stop offset="100%" stop-color="#8b5cf6"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <span class="logo-text">ReelForge</span>
-      </a>
-      
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      
-      <div class="nav-actions">
-        <a href="#login" class="nav-link">Log in</a>
-        <a href="#signup" class="btn btn-primary btn-sm">Start free trial</a>
-      </div>
-      
-      <button class="mobile-menu-btn" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
   <!-- Hero Section -->
   <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          <span>New: Viral Trend Detector now included in all plans</span>
-        </div>
-        
-        <h1>
-          Create viral reels<br>
-          <span class="gradient-text">while you sleep</span>
-        </h1>
-        
-        <p class="hero-subtitle">
-          ReelForge uses AI to find trending topics, write scripts, generate voiceovers, 
-          create 3D animations, and publish to your social accounts — automatically.
-        </p>
-        
-        <div class="hero-cta">
-          <a href="#signup" class="btn btn-primary btn-lg">
-            Start free trial
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-          <a href="#demo" class="btn btn-ghost btn-lg">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
-            </svg>
-            Watch demo
-          </a>
-        </div>
-        
-        <div class="hero-trial-info">
-          <svg class="check-icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-          <span>3-day free trial</span>
-          <span class="separator">•</span>
-          <svg class="check-icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-          <span>3 reels included</span>
-          <span class="separator">•</span>
-          <svg class="check-icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-          <span>No credit card required</span>
-        </div>
+    <div class="hero-content">
+      <div class="hero-badge">🎬 ReelForge</div>
+      <h1>Your AI makes the reels.<br>You just upload them.</h1>
+      <p class="hero-subtitle">A skill that turns Claude into your personal video editor. Give it an idea, get back a finished reel: script, voiceover, animation, subtitles, and sound effects.</p>
+      <div class="hero-badges">
+        <span class="badge badge-fire">🔥 $39 before it goes to $99</span>
+        <span class="badge">⚡ Instant download</span>
+        <span class="badge">🔒 Secure checkout</span>
       </div>
-      
-      <div class="hero-visual">
-        <div class="hero-mockup">
-          <div class="mockup-header">
-            <div class="mockup-dots"><span></span><span></span><span></span></div>
-            <span class="mockup-title">ReelForge Dashboard</span>
-          </div>
-          <div class="mockup-content">
-            <div class="mockup-sidebar">
-              <div class="sidebar-item active">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                Dashboard
-              </div>
-              <div class="sidebar-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-                My Reels
-              </div>
-              <div class="sidebar-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                Viral Trends
-              </div>
-              <div class="sidebar-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                Settings
-              </div>
-            </div>
-            <div class="mockup-main">
-              <div class="mockup-stats">
-                <div class="stat-card">
-                  <span class="stat-value">12.4M</span>
-                  <span class="stat-label">Total views</span>
-                </div>
-                <div class="stat-card">
-                  <span class="stat-value">847</span>
-                  <span class="stat-label">Reels created</span>
-                </div>
-                <div class="stat-card">
-                  <span class="stat-value">23</span>
-                  <span class="stat-label">Viral hits</span>
-                </div>
-              </div>
-              <div class="mockup-reels">
-                <div class="reel-preview">
-                  <div class="reel-thumb"></div>
-                  <div class="reel-info">
-                    <span class="reel-title">Why USB never fits first try</span>
-                    <span class="reel-stats">2.1M views • 3 days ago</span>
-                  </div>
-                </div>
-                <div class="reel-preview">
-                  <div class="reel-thumb"></div>
-                  <div class="reel-info">
-                    <span class="reel-title">The bump on your charger cable</span>
-                    <span class="reel-stats">1.8M views • 5 days ago</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <a href="#pricing" class="btn btn-primary btn-large">Get ReelForge - $39</a>
     </div>
   </section>
 
-  <!-- Social Proof Bar -->
-  <section class="social-proof-bar">
+  <!-- What You Get Section -->
+  <section class="what-you-get">
     <div class="container">
-      <div class="proof-content">
-        <span class="proof-label">Trusted by creators worldwide</span>
-        <div class="proof-stats">
-          <div class="proof-stat">
-            <strong>50K+</strong> creators
-          </div>
-          <div class="proof-stat">
-            <strong>2M+</strong> reels made
-          </div>
-          <div class="proof-stat">
-            <strong>8B+</strong> total views
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <span class="section-number">01</span>
+      <h2>What you get</h2>
+      <p class="section-subtitle">Everything you need to turn Claude into a reel-making machine.</p>
 
-  <!-- Features Section -->
-  <section id="features" class="features">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Features</span>
-        <h2>Everything you need to go viral</h2>
-        <p>ReelForge handles the entire video creation process — from finding trending topics to publishing on your accounts.</p>
-      </div>
-      
       <div class="features-grid">
-        <div class="feature-card featured">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-            </svg>
-          </div>
-          <h3>Viral Trend Detector</h3>
-          <p>AI scans TikTok, Instagram, and YouTube every night to find trending topics in your niche before they peak. Wake up to video ideas that are already proven to work.</p>
-          <span class="feature-tag">Included in all plans</span>
-        </div>
-        
         <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-            </svg>
-          </div>
-          <h3>AI Script Writer</h3>
-          <p>Generates viral hooks, fact-checks claims, and writes engaging scripts optimized for 30-60 second reels. Every script follows proven viral patterns.</p>
+          <div class="feature-icon">🧠</div>
+          <h3>Claude Skill</h3>
+          <p>Pre-built prompts and instructions that make Claude an expert at creating viral video scripts and code.</p>
         </div>
-        
         <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
-            </svg>
-          </div>
-          <h3>Voice Generation</h3>
-          <p>Natural-sounding voiceovers in 29 languages. Clone your own voice or choose from 50+ premium voices. Powered by ElevenLabs.</p>
+          <div class="feature-icon">📝</div>
+          <h3>Script Framework</h3>
+          <p>Proven viral hooks, storytelling structures, and engagement patterns that get views.</p>
         </div>
-        
         <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/>
-            </svg>
-          </div>
-          <h3>3D Animation Engine</h3>
-          <p>Realistic 3D animations rendered automatically. No design skills needed. Objects, environments, and camera movements — all generated from your script.</p>
+          <div class="feature-icon">🎬</div>
+          <h3>Video Code Generator</h3>
+          <p>Claude writes Remotion code that renders into professional animated videos.</p>
         </div>
-        
         <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-          </div>
-          <h3>Auto Captions</h3>
-          <p>Animated captions synced to speech. Multiple styles, colors, and animations. Increases watch time by 40% on average.</p>
+          <div class="feature-icon">🎙️</div>
+          <h3>Voiceover Integration</h3>
+          <p>Automatic ElevenLabs voice generation with the perfect tone and pacing.</p>
         </div>
-        
         <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
-            </svg>
-          </div>
-          <h3>Auto Publishing</h3>
-          <p>Schedule and publish directly to Instagram, TikTok, and YouTube. Set optimal posting times or let AI choose based on your audience.</p>
+          <div class="feature-icon">🎵</div>
+          <h3>Sound Effects Pack</h3>
+          <p>15+ royalty-free sound effects optimized for viral content (whooshes, impacts, transitions).</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3>Step-by-Step Guide</h3>
+          <p>Complete setup instructions. Copy, paste, done. No coding required.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- How It Works -->
-  <section id="how-it-works" class="how-it-works">
+  <!-- How It Works Section -->
+  <section class="how-it-works">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label">How it works</span>
-        <h2>From idea to viral reel in 3 steps</h2>
-        <p>No editing skills needed. No expensive software. Just tell ReelForge what you want.</p>
-      </div>
-      
-      <div class="steps-container">
-        <div class="step">
-          <div class="step-number">1</div>
-          <div class="step-content">
-            <h3>Choose a topic</h3>
-            <p>Pick from AI-suggested viral trends or type your own idea. ReelForge researches and validates the topic automatically.</p>
-          </div>
-          <div class="step-visual">
-            <div class="step-mockup topics">
-              <div class="topic-suggestion">
-                <span class="topic-trend">🔥 Trending</span>
-                <span class="topic-title">Why airplane windows have tiny holes</span>
-                <span class="topic-stats">Similar: 4.2M avg views</span>
-              </div>
-              <div class="topic-suggestion">
-                <span class="topic-trend">📈 Rising</span>
-                <span class="topic-title">How noise-canceling headphones work</span>
-                <span class="topic-stats">Similar: 2.8M avg views</span>
-              </div>
-              <div class="topic-suggestion">
-                <span class="topic-trend">✨ New</span>
-                <span class="topic-title">The science behind ASMR tingles</span>
-                <span class="topic-stats">Similar: 1.9M avg views</span>
-              </div>
+      <span class="section-number">02</span>
+      <h2>How it works</h2>
+      <p class="section-subtitle">One prompt. One reel. That simple.</p>
+
+      <div class="demo-container">
+        <div class="demo-window">
+          <div class="demo-header">
+            <div class="demo-dots">
+              <span></span><span></span><span></span>
             </div>
+            <span class="demo-title">Claude + ReelForge</span>
           </div>
-        </div>
-        
-        <div class="step">
-          <div class="step-number">2</div>
-          <div class="step-content">
-            <h3>AI creates your reel</h3>
-            <p>ReelForge writes the script, generates voiceover, creates 3D animations, adds captions and sound effects. Takes 5-10 minutes.</p>
-          </div>
-          <div class="step-visual">
-            <div class="step-mockup progress">
-              <div class="progress-item done">
-                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-                <span>Script written</span>
-              </div>
-              <div class="progress-item done">
-                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-                <span>Voiceover generated</span>
-              </div>
-              <div class="progress-item active">
-                <div class="progress-spinner"></div>
-                <span>Rendering 3D animation...</span>
-              </div>
-              <div class="progress-item pending">
-                <div class="progress-circle"></div>
-                <span>Adding captions</span>
-              </div>
-              <div class="progress-item pending">
-                <div class="progress-circle"></div>
-                <span>Final export</span>
-              </div>
+          <div class="demo-content">
+            <div class="chat-message user">
+              <p>Make me a reel: Why do noise-canceling headphones feel like silence?</p>
             </div>
-          </div>
-        </div>
-        
-        <div class="step">
-          <div class="step-number">3</div>
-          <div class="step-content">
-            <h3>Review and publish</h3>
-            <p>Preview your reel, make any tweaks, then publish instantly or schedule for the optimal time. Track performance in your dashboard.</p>
-          </div>
-          <div class="step-visual">
-            <div class="step-mockup preview">
-              <div class="preview-video">
-                <div class="preview-placeholder">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polygon points="5 3 19 12 5 21 5 3"/>
-                  </svg>
+            
+            <div class="task-list">
+              <h4>Working on it...</h4>
+              <div class="task done">✓ Research the science</div>
+              <div class="task done">✓ Write viral hook + script</div>
+              <div class="task done">✓ Generate voiceover</div>
+              <div class="task done">✓ Create video animation</div>
+              <div class="task done">✓ Add subtitles & sound effects</div>
+              <div class="task done">✓ Export final video</div>
+            </div>
+
+            <div class="chat-message assistant">
+              <p>Done! Here's your reel, ready to post:</p>
+              <div class="file-list">
+                <div class="file file-video">
+                  <span class="file-icon">▶</span>
+                  <span class="file-name">noise-canceling-reel.mp4</span>
+                  <span class="file-meta">32s • 1080x1920</span>
+                </div>
+                <div class="file file-image">
+                  <span class="file-icon">🖼</span>
+                  <span class="file-name">thumbnail.jpg</span>
+                </div>
+                <div class="file file-text">
+                  <span class="file-icon">📄</span>
+                  <span class="file-name">caption.txt</span>
                 </div>
               </div>
-              <div class="preview-actions">
-                <button class="preview-btn secondary">Edit</button>
-                <button class="preview-btn primary">Publish now</button>
-              </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps Section -->
+  <section class="steps-section">
+    <div class="container">
+      <span class="section-number">03</span>
+      <h2>Three steps to viral</h2>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number">1</span>
+          <h3>Download & Install</h3>
+          <p>Get the ZIP, drop the folder into Claude Code or Codex. Follow the 5-minute setup guide.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-number">2</span>
+          <h3>Give it a topic</h3>
+          <p>"Make me a reel about..." and Claude handles everything: research, script, voice, video.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-number">3</span>
+          <h3>Post & grow</h3>
+          <p>Download your finished reel and upload to Instagram, TikTok, YouTube Shorts. Watch it blow up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Section -->
+  <section class="results-section">
+    <div class="container">
+      <span class="section-number">04</span>
+      <h2>Real results</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number">2M+</span>
+          <span class="stat-label">Views generated</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Reels created</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">< 5min</span>
+          <span class="stat-label">Per video</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">$0</span>
+          <span class="stat-label">Editing skills needed</span>
+        </div>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"I went from 200 followers to 15K in a month. The reels practically make themselves."</p>
+          <span class="author">— Alex R.</span>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Used to spend 3 hours editing one reel. Now I make 5 a day while doing other work."</p>
+          <span class="author">— Sarah M.</span>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"My first ReelForge video got 400K views. I'm never editing manually again."</p>
+          <span class="author">— James T.</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Pricing Section -->
-  <section id="pricing" class="pricing">
+  <section class="pricing-section" id="pricing">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label">Pricing</span>
-        <h2>Start free, upgrade when ready</h2>
-        <p>All plans include a 3-day free trial with 3 reels. No credit card required.</p>
-      </div>
-      
-      <div class="pricing-toggle">
-        <span class="toggle-label" data-period="monthly">Monthly</span>
-        <button class="toggle-switch" data-active="yearly">
-          <span class="toggle-knob"></span>
-        </button>
-        <span class="toggle-label" data-period="yearly">Yearly <span class="save-tag">Save 40%</span></span>
-      </div>
-      
+      <span class="section-number">05</span>
+      <h2>Get ReelForge</h2>
+      <p class="section-subtitle">One payment. Unlimited reels. Forever yours.</p>
+
       <div class="pricing-grid">
-        <!-- Free Trial -->
+        <!-- Starter -->
         <div class="pricing-card">
           <div class="pricing-header">
-            <h3>Free Trial</h3>
-            <p class="pricing-description">Try ReelForge risk-free</p>
-            <div class="pricing-price">
-              <span class="price-amount">$0</span>
-              <span class="price-period">for 3 days</span>
+            <h3>ReelForge Starter</h3>
+            <p>Everything you need to create viral reels with AI.</p>
+            <div class="price">
+              <span class="price-current">$39</span>
+              <span class="price-old">$99 after launch</span>
             </div>
           </div>
-          
-          <ul class="pricing-features">
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> 3 reels included</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> All features unlocked</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Viral trend detector</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> 3D animations</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> No credit card required</li>
+          <ul class="features-list">
+            <li>✓ Full Claude skill & prompts</li>
+            <li>✓ Viral script framework</li>
+            <li>✓ Video code generator</li>
+            <li>✓ ElevenLabs voice integration</li>
+            <li>✓ 15+ sound effects</li>
+            <li>✓ Step-by-step setup guide</li>
+            <li>✓ 2 example reels with scripts</li>
+            <li>✓ Unlimited videos forever</li>
           </ul>
-          
-          <a href="#signup" class="btn btn-secondary btn-full">Start free trial</a>
+          <a href="#" class="btn btn-primary btn-full" id="buy-starter">Get Starter — $39</a>
+          <p class="pricing-note">Instant download • One-time payment</p>
         </div>
-        
-        <!-- Creator Plan -->
-        <div class="pricing-card">
+
+        <!-- Pro -->
+        <div class="pricing-card featured">
+          <div class="card-badge">MOST POPULAR</div>
           <div class="pricing-header">
-            <h3>Creator</h3>
-            <p class="pricing-description">For individual creators</p>
-            <div class="pricing-price">
-              <span class="price-amount" data-monthly="19" data-yearly="12">$12</span>
-              <span class="price-period">/month</span>
+            <h3>ReelForge Pro</h3>
+            <p>Starter + viral topic finder + multi-platform optimization.</p>
+            <div class="price">
+              <span class="price-current">$79</span>
+              <span class="price-old">$179 after launch</span>
             </div>
-            <span class="price-billed" data-monthly="Billed monthly" data-yearly="$144 billed yearly">$144 billed yearly</span>
           </div>
-          
-          <ul class="pricing-features">
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <strong>15 reels</strong> per month</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Viral trend detector</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> AI script writer</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> 3D animations</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Auto captions</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> 1 social account</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Email support</li>
+          <ul class="features-list">
+            <li>✓ Everything in Starter</li>
+            <li>✓ Viral topic detector</li>
+            <li>✓ Trend analysis prompts</li>
+            <li>✓ Multi-platform formats (TikTok, Reels, Shorts)</li>
+            <li>✓ Advanced hook templates</li>
+            <li>✓ Caption & hashtag generator</li>
+            <li>✓ Priority email support</li>
+            <li>✓ Future updates included</li>
           </ul>
-          
-          <a href="#signup" class="btn btn-secondary btn-full">Start free trial</a>
-        </div>
-        
-        <!-- Pro Plan -->
-        <div class="pricing-card">
-          <div class="pricing-header">
-            <h3>Pro</h3>
-            <p class="pricing-description">For serious creators</p>
-            <div class="pricing-price">
-              <span class="price-amount" data-monthly="49" data-yearly="29">$29</span>
-              <span class="price-period">/month</span>
-            </div>
-            <span class="price-billed" data-monthly="Billed monthly" data-yearly="$348 billed yearly">$348 billed yearly</span>
-          </div>
-          
-          <ul class="pricing-features">
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <strong>50 reels</strong> per month</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Everything in Creator</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <strong>Voice cloning</strong> (your voice)</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <strong>Auto publishing</strong></li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> 3 social accounts</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Schedule posts</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Priority support</li>
-          </ul>
-          
-          <a href="#signup" class="btn btn-secondary btn-full">Start free trial</a>
-        </div>
-        
-        <!-- Autopilot Plan -->
-        <div class="pricing-card featured dark">
-          <div class="pricing-badge gold">Best Value — Most Chosen</div>
-          <div class="pricing-header">
-            <h3>Autopilot</h3>
-            <p class="pricing-description">Fully automated viral machine</p>
-            <div class="pricing-price">
-              <span class="price-amount" data-monthly="79" data-yearly="49">$49</span>
-              <span class="price-period">/month</span>
-            </div>
-            <span class="price-billed" data-monthly="Billed monthly" data-yearly="$588 billed yearly">$588 billed yearly</span>
-            <span class="price-savings">Just $20/mo more for UNLIMITED</span>
-          </div>
-          
-          <ul class="pricing-features">
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <strong>Unlimited reels</strong></li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Everything in Pro</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <strong>Fully automated</strong> — creates reels overnight</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> <strong>AI content calendar</strong></li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Morning approval dashboard</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Unlimited social accounts</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Advanced analytics</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Dedicated account manager</li>
-          </ul>
-          
-          <a href="#signup" class="btn btn-primary btn-full">Start free trial</a>
+          <a href="#" class="btn btn-primary btn-full" id="buy-pro">Get Pro — $79</a>
+          <p class="pricing-note">Best value • Instant download</p>
         </div>
       </div>
-      
-      <p class="pricing-note">
-        All plans include our Claude AI integration. You'll need your own Claude API key ($20/month from Anthropic) for AI features.
-        <a href="#faq">Learn more →</a>
-      </p>
     </div>
   </section>
 
-  <!-- Testimonials -->
-  <section class="testimonials">
+  <!-- Requirements Section -->
+  <section class="requirements-section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label">Testimonials</span>
-        <h2>Loved by creators</h2>
-      </div>
-      
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="testimonial-rating">★★★★★</div>
-          <p>"I went from posting once a week to daily. My account grew from 10K to 340K followers in 3 months using ReelForge."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">M</div>
-            <div class="author-info">
-              <strong>Marcus T.</strong>
-              <span>Tech educator • 340K followers</span>
-            </div>
-          </div>
+      <h2>What you need</h2>
+      <div class="requirements-grid">
+        <div class="requirement">
+          <span class="req-icon">💻</span>
+          <h4>Computer</h4>
+          <p>Mac, Windows, or Linux</p>
         </div>
-        
-        <div class="testimonial-card">
-          <div class="testimonial-rating">★★★★★</div>
-          <p>"The Autopilot feature is a game-changer. I wake up to 3 finished reels every morning. Just approve and post."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">S</div>
-            <div class="author-info">
-              <strong>Sarah K.</strong>
-              <span>Science content • 890K followers</span>
-            </div>
-          </div>
+        <div class="requirement">
+          <span class="req-icon">🤖</span>
+          <h4>Claude Pro</h4>
+          <p>$20/month subscription</p>
         </div>
-        
-        <div class="testimonial-card">
-          <div class="testimonial-rating">★★★★★</div>
-          <p>"My first reel made with ReelForge hit 2.1M views. The viral trend detector actually works — it found topics I never would have thought of."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">J</div>
-            <div class="author-info">
-              <strong>James L.</strong>
-              <span>Curiosity channel • 156K followers</span>
-            </div>
-          </div>
+        <div class="requirement">
+          <span class="req-icon">🎙️</span>
+          <h4>ElevenLabs</h4>
+          <p>Free tier works, or $5/month</p>
         </div>
-        
-        <div class="testimonial-card">
-          <div class="testimonial-rating">★★★★★</div>
-          <p>"The 3D animations look incredible. Way better than what I could make manually. And the voice cloning sounds exactly like me."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">A</div>
-            <div class="author-info">
-              <strong>Alex R.</strong>
-              <span>DIY channel • 78K followers</span>
-            </div>
-          </div>
+        <div class="requirement">
+          <span class="req-icon">⚡</span>
+          <h4>Node.js</h4>
+          <p>Free, one-time install</p>
         </div>
       </div>
+      <p class="requirements-note">Total cost: ~$25/month for unlimited reels. No coding skills required.</p>
     </div>
   </section>
 
   <!-- FAQ Section -->
-  <section id="faq" class="faq">
+  <section class="faq-section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label">FAQ</span>
-        <h2>Common questions</h2>
-      </div>
-      
-      <div class="faq-grid">
+      <span class="section-number">06</span>
+      <h2>Questions</h2>
+
+      <div class="faq-list">
         <div class="faq-item">
-          <h3>What do I need to use ReelForge?</h3>
-          <p>Just a computer and internet connection. ReelForge runs in your browser — no software to install. You'll also need a Claude API key from Anthropic ($20/month) for the AI features.</p>
+          <button class="faq-question">What exactly do I get?</button>
+          <div class="faq-answer">
+            <p>A downloadable ZIP containing: the Claude skill (prompts & instructions), viral script frameworks, video generation tools, sound effects pack, ElevenLabs integration, example reels, and a complete setup guide. Everything you need to make Claude create reels for you.</p>
+          </div>
         </div>
-        
         <div class="faq-item">
-          <h3>How does the free trial work?</h3>
-          <p>You get 3 days to try ReelForge with all features unlocked. Create up to 3 reels during your trial. No credit card required to start. If you like it, pick a plan to continue.</p>
+          <button class="faq-question">Do I need to know how to code?</button>
+          <div class="faq-answer">
+            <p>No. You copy a folder, run a couple install commands (we show you exactly what to type), and then just chat with Claude. If you can copy/paste and type "make me a reel about...", you're good.</p>
+          </div>
         </div>
-        
         <div class="faq-item">
-          <h3>What counts as a "reel"?</h3>
-          <p>One reel = one finished video (30-60 seconds). Failed renders or drafts don't count against your limit. Only successfully exported videos count.</p>
+          <button class="faq-question">How long does it take to make a video?</button>
+          <div class="faq-answer">
+            <p>You spend about 1-2 minutes typing your request and reviewing the result. Claude takes a few more minutes to research, write, generate voice, and render. Total: under 10 minutes for a finished reel.</p>
+          </div>
         </div>
-        
         <div class="faq-item">
-          <h3>Can I cancel anytime?</h3>
-          <p>Yes! Cancel with one click from your dashboard. No questions asked. You'll keep access until the end of your billing period.</p>
+          <button class="faq-question">Is there a limit on videos?</button>
+          <div class="faq-answer">
+            <p>No limits from us. You can make as many reels as you want. The only limits are your Claude subscription (Pro gives you plenty) and ElevenLabs voice credits.</p>
+          </div>
         </div>
-        
         <div class="faq-item">
-          <h3>What's the Claude API key?</h3>
-          <p>Claude is the AI that powers ReelForge's script writing and content generation. You'll need your own API key from Anthropic (claude.ai). It costs about $20/month for typical usage. We have a guide to help you set it up.</p>
+          <button class="faq-question">What kind of videos can I make?</button>
+          <div class="faq-answer">
+            <p>Explainer reels, educational content, curiosity hooks ("Why does X happen?"), listicles, tutorials, storytelling — any topic. Tech, science, lifestyle, business, fitness, whatever niche you're in.</p>
+          </div>
         </div>
-        
         <div class="faq-item">
-          <h3>Do I need to show my face?</h3>
-          <p>No! All reels are fully animated 3D — no filming or face required. The AI generates everything from your script.</p>
+          <button class="faq-question">Do I need to show my face?</button>
+          <div class="faq-answer">
+            <p>No. The reels are animated/visual with AI voiceover. No camera, no face, no filming anything. Perfect for faceless accounts.</p>
+          </div>
         </div>
-        
         <div class="faq-item">
-          <h3>What languages are supported?</h3>
-          <p>ReelForge supports scripts and voiceovers in 29 languages including English, Spanish, French, German, Portuguese, Japanese, Korean, and more.</p>
+          <button class="faq-question">Can I use these for client work?</button>
+          <div class="faq-answer">
+            <p>Yes. The videos you create are yours to use however you want — your accounts, client accounts, sell them as a service. Just don't resell or share the ReelForge skill itself.</p>
+          </div>
         </div>
-        
         <div class="faq-item">
-          <h3>How does Autopilot work?</h3>
-          <p>Autopilot runs overnight while you sleep. It finds trending topics, creates reels automatically, and queues them for your approval. In the morning, you review the reels in your dashboard and approve the ones you want to publish.</p>
+          <button class="faq-question">What if it doesn't work for me?</button>
+          <div class="faq-answer">
+            <p>Digital products are non-refundable since you get instant access. But we include detailed setup guides and support — if you follow the steps, it works.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="cta-section">
+  <!-- Final CTA -->
+  <section class="final-cta">
     <div class="container">
-      <div class="cta-content">
-        <h2>Ready to go viral?</h2>
-        <p>Start your free 3-day trial today. No credit card required.</p>
-        <a href="#signup" class="btn btn-primary btn-lg">
-          Start free trial
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </a>
-      </div>
+      <h2>Your next viral reel<br>is one prompt away.</h2>
+      <p>Stop spending hours editing. Let AI do the work.</p>
+      <a href="#pricing" class="btn btn-primary btn-large">Get ReelForge — $39</a>
+      <p class="cta-note">One-time payment • Instant download • Unlimited reels</p>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="/" class="logo">
-            <div class="logo-mark">
-              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="40" height="40" rx="10" fill="url(#logo-gradient-footer)"/>
-                <path d="M15 12L29 20L15 28V12Z" fill="white"/>
-                <defs>
-                  <linearGradient id="logo-gradient-footer" x1="0" y1="0" x2="40" y2="40">
-                    <stop offset="0%" stop-color="#6366f1"/>
-                    <stop offset="100%" stop-color="#8b5cf6"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <span class="logo-text">ReelForge</span>
-          </a>
-          <p>AI-powered video automation for viral reels. Create, schedule, and publish — all on autopilot.</p>
-        </div>
-        
+      <div class="footer-content">
+        <span class="footer-brand">🎬 ReelForge</span>
         <div class="footer-links">
-          <div class="footer-column">
-            <h4>Product</h4>
-            <a href="#features">Features</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#how-it-works">How it works</a>
-            <a href="#faq">FAQ</a>
-          </div>
-          <div class="footer-column">
-            <h4>Company</h4>
-            <a href="about.html">About</a>
-            <a href="blog.html">Blog</a>
-            <a href="mailto:support@reelforge.ai">Contact</a>
-          </div>
-          <div class="footer-column">
-            <h4>Legal</h4>
-            <a href="terms.html">Terms of Service</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="refund.html">Refund Policy</a>
-          </div>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Contact</a>
         </div>
       </div>
-      
-      <div class="footer-bottom">
-        <p>© 2026 ReelForge. All rights reserved.</p>
-        <div class="footer-social">
-          <a href="#" aria-label="Twitter">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="#" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-          <a href="#" aria-label="YouTube">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          </a>
-        </div>
-      </div>
+      <p class="footer-copy">© 2024 ReelForge. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- Sticky CTA -->
+  <div class="sticky-cta">
+    <div class="sticky-content">
+      <div class="sticky-info">
+        <span class="sticky-title">ReelForge</span>
+        <span class="sticky-price">$39 <small>→ $99 soon</small></span>
+      </div>
+      <a href="#pricing" class="btn btn-primary">Get it now</a>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
