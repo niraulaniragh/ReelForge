@@ -458,18 +458,56 @@ async function viewReel(reelId) {
   try {
     const { reel } = await api(`/api/reels/${reelId}`);
     
-    // Show reel details in a modal or alert for now
-    const details = `
-Title: ${reel.title}
-Status: ${reel.status}
-Created: ${formatDate(reel.created_at)}
-Views: ${reel.views}
-
-Script:
-${reel.script || 'Still generating...'}
+    // Create modal for viewing reel
+    const modal = document.createElement('div');
+    modal.className = 'view-reel-modal';
+    modal.innerHTML = `
+      <div class="view-reel-overlay"></div>
+      <div class="view-reel-content">
+        <button class="modal-close view-reel-close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+        <h2>${escapeHtml(reel.title)}</h2>
+        <span class="reel-status status-${reel.status}">${reel.status}</span>
+        
+        ${reel.voiceoverUrl ? `
+          <div class="voiceover-player">
+            <h4>🎙️ Voiceover</h4>
+            <audio controls src="${reel.voiceoverUrl}">
+              Your browser does not support audio.
+            </audio>
+            <a href="${reel.voiceoverUrl}" download class="btn btn-sm btn-secondary">Download MP3</a>
+          </div>
+        ` : ''}
+        
+        <div class="script-container">
+          <h4>📝 Script</h4>
+          <pre class="script-text">${escapeHtml(reel.script || 'Generating...')}</pre>
+        </div>
+        
+        <div class="reel-meta">
+          <span>Created: ${formatDate(reel.createdAt)}</span>
+          <span>Views: ${formatNumber(reel.views)}</span>
+          <span>Likes: ${formatNumber(reel.likes)}</span>
+        </div>
+      </div>
     `;
     
-    alert(details);
+    document.body.appendChild(modal);
+    setTimeout(() => modal.classList.add('active'), 10);
+    
+    // Close handlers
+    modal.querySelector('.view-reel-overlay').addEventListener('click', () => {
+      modal.classList.remove('active');
+      setTimeout(() => modal.remove(), 300);
+    });
+    modal.querySelector('.view-reel-close').addEventListener('click', () => {
+      modal.classList.remove('active');
+      setTimeout(() => modal.remove(), 300);
+    });
+    
   } catch (error) {
     showToast('Failed to load reel', 'error');
   }

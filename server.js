@@ -16,6 +16,7 @@ const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const Stripe = require('stripe');
 const Anthropic = require('@anthropic-ai/sdk');
+const { ElevenLabsClient } = require('@elevenlabs/elevenlabs-js');
 
 // Initialize Express
 const app = express();
@@ -91,6 +92,15 @@ const anthropic = process.env.CLAUDE_API_KEY
 
 if (!anthropic) {
   console.warn('⚠️  Claude API not configured. Using mock scripts.');
+}
+
+// Initialize ElevenLabs
+const elevenlabs = process.env.ELEVENLABS_API_KEY
+  ? new ElevenLabsClient({ apiKey: process.env.ELEVENLABS_API_KEY })
+  : null;
+
+if (!elevenlabs) {
+  console.warn('⚠️  ElevenLabs API not configured. Voice generation disabled.');
 }
 
 // ============================================
@@ -396,24 +406,37 @@ app.post('/api/reels', requireAuth, async (req, res) => {
 
     saveDB(db);
 
-    // Simulate AI processing (complete after delay)
-    // Start async script generation
+    // Start async script generation and voiceover
     (async () => {
       try {
+        // Generate script with Claude
         const script = await generateScriptWithAI(topic);
+        
         const reelIndex = db.reels.findIndex(r => r.id === reel.id);
         if (reelIndex !== -1) {
-          db.reels[reelIndex].status = 'completed';
           db.reels[reelIndex].script = script;
+          db.reels[reelIndex].status = 'generating_voice';
           saveDB(db);
           console.log(`✅ Reel ${reel.id} script generated`);
         }
+
+        // Generate voiceover with ElevenLabs
+        const voiceoverUrl = await generateVoiceover(script, reel.id);
+        
+        const reelIndex2 = db.reels.findIndex(r => r.id === reel.id);
+        if (reelIndex2 !== -1) {
+          db.reels[reelIndex2].voiceoverUrl = voiceoverUrl;
+          db.reels[reelIndex2].status = 'completed';
+          saveDB(db);
+          console.log(`✅ Reel ${reel.id} completed`);
+        }
+
       } catch (error) {
-        console.error('Script generation failed:', error);
+        console.error('Reel generation failed:', error);
         const reelIndex = db.reels.findIndex(r => r.id === reel.id);
         if (reelIndex !== -1) {
           db.reels[reelIndex].status = 'failed';
-          db.reels[reelIndex].script = 'Script generation failed. Please try again.';
+          db.reels[reelIndex].script = 'Generation failed: ' + error.message;
           saveDB(db);
         }
       }
@@ -747,6 +770,59 @@ Follow for more mind-blowing facts!
 ---
 Suggested music: Curious, upbeat electronic
 Key visuals: 3D object reveal, zoom into details, satisfying animation`;
+}
+
+// ============================================
+// Voice Generation (ElevenLabs)
+// ============================================
+
+async function generateVoiceover(script, reelId) {
+  if (!elevenlabs) {
+    console.log('ElevenLabs not configured, skipping voiceover');
+    return null;
+  }
+
+  try {
+    // Extract just the spoken text from the script (remove formatting)
+    const spokenText = script
+      .replace(/\[.*?\]/g, '') // Remove [HOOK], [MAIN CONTENT], etc.
+      .replace(/---[\s\S]*$/, '') // Remove everything after ---
+      .replace(/\n+/g, ' ')
+      .trim();
+
+    console.log(`Generating voiceover for reel ${reelId}...`);
+
+    // Generate audio
+    const audio = await elevenlabs.textToSpeech.convert('JBFqnCBsd6RMkjVDRZzb', {
+      text: spokenText,
+      model_id: 'eleven_multilingual_v2',
+      output_format: 'mp3_44100_128'
+    });
+
+    // Convert stream to buffer
+    const chunks = [];
+    for await (const chunk of audio) {
+      chunks.push(chunk);
+    }
+    const audioBuffer = Buffer.concat(chunks);
+
+    // Save to file
+    const audioDir = path.join(__dirname, 'public', 'audio');
+    if (!fs.existsSync(audioDir)) {
+      fs.mkdirSync(audioDir, { recursive: true });
+    }
+
+    const audioFileName = `${reelId}.mp3`;
+    const audioPath = path.join(audioDir, audioFileName);
+    fs.writeFileSync(audioPath, audioBuffer);
+
+    console.log(`✅ Voiceover saved: ${audioFileName}`);
+    return `/audio/${audioFileName}`;
+
+  } catch (error) {
+    console.error('ElevenLabs error:', error.message);
+    return null;
+  }
 }
 
 // ============================================

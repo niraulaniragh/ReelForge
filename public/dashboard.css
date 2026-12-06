@@ -771,3 +771,158 @@
     flex-direction: column;
   }
 }
+
+/* ========================================
+   View Reel Modal
+   ======================================== */
+.view-reel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.view-reel-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.view-reel-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.view-reel-content {
+  position: relative;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  margin: var(--space-lg);
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+.view-reel-modal.active .view-reel-content {
+  transform: scale(1);
+}
+
+.view-reel-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: var(--space-sm);
+  padding-right: var(--space-2xl);
+}
+
+.reel-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: var(--space-lg);
+}
+
+.status-completed {
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--success);
+}
+
+.status-processing, .status-generating_voice {
+  background: rgba(99, 102, 241, 0.2);
+  color: var(--accent-tertiary);
+}
+
+.status-failed {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--error);
+}
+
+.voiceover-player {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.voiceover-player h4 {
+  font-size: 0.9rem;
+  margin-bottom: var(--space-md);
+}
+
+.voiceover-player audio {
+  width: 100%;
+  margin-bottom: var(--space-md);
+}
+
+.voiceover-player .btn {
+  width: 100%;
+}
+
+.script-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.script-container h4 {
+  font-size: 0.9rem;
+  margin-bottom: var(--space-md);
+}
+
+.script-text {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0;
+}
+
+.reel-meta {
+  display: flex;
+  gap: var(--space-lg);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.view-reel-close {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s, background 0.2s;
+}
+
+.view-reel-close:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.view-reel-close svg {
+  width: 20px;
+  height: 20px;
+}
