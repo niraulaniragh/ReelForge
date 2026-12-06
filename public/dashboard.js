@@ -645,7 +645,7 @@ async function viewReel(reelId) {
           ${reel.voiceoverUrl ? `
             <div class="voiceover-player">
               <audio controls src="${reel.voiceoverUrl}" style="width:100%"></audio>
-              <a href="${reel.voiceoverUrl}" download class="btn btn-secondary" style="margin-top:16px;display:block;text-align:center;">Download MP3</a>
+              <button class="btn btn-secondary" style="margin-top:16px;display:block;width:100%;" onclick="downloadVoiceover('${reel.id}')">Download MP3</button>
             </div>
           ` : '<p class="no-content">Voiceover generating...</p>'}
         </div>
@@ -694,38 +694,99 @@ async function downloadVideoCode(reelId) {
     // Create a downloadable project structure
     const projectContent = `# ReelForge Video Project
 # Topic: ${reel.title}
+# Created: ${new Date(reel.createdAt).toLocaleString()}
 
-## Files Generated:
-1. Video.tsx - Main Remotion component
-2. voiceover.mp3 - Download from dashboard
+================================================================================
+SETUP INSTRUCTIONS
+================================================================================
 
-## Setup Instructions:
-1. Create new Remotion project: npx create-video@latest my-video
-2. Replace src/Video.tsx with the code below
-3. Download and add voiceover.mp3 to public folder
-4. Run: npx remotion preview
-5. Render: npx remotion render Video out/video.mp4
+1. Install Remotion:
+   npx create-video@latest my-video
+   cd my-video
 
----
+2. Replace src/Root.tsx with the Video.tsx code below
+
+3. Download the voiceover MP3 from the dashboard and add to public/ folder
+
+4. Preview:
+   npx remotion preview
+
+5. Render final video:
+   npx remotion render Video out/video.mp4
+
+================================================================================
+VIDEO CODE (Video.tsx)
+================================================================================
 
 ${reel.videoCode || 'No video code generated yet'}
 
----
+================================================================================
+SCRIPT
+================================================================================
 
-## Script:
 ${reel.script || 'No script generated yet'}
+
+================================================================================
 `;
     
-    const blob = new Blob([projectContent], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `reelforge-${reelId}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+    // Create and trigger download
+    const blob = new Blob([projectContent], { type: 'text/plain;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `reelforge-project-${Date.now()}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+    
     showToast('Project downloaded!', 'success');
   } catch (error) {
-    showToast('Download failed', 'error');
+    console.error('Download error:', error);
+    showToast('Download failed: ' + error.message, 'error');
+  }
+}
+
+async function downloadVoiceover(reelId) {
+  try {
+    const { reel } = await api(`/api/reels/${reelId}`);
+    
+    if (!reel.voiceoverUrl) {
+      showToast('No voiceover available yet', 'error');
+      return;
+    }
+    
+    // Check if it's a base64 data URL
+    if (reel.voiceoverUrl.startsWith('data:')) {
+      // Extract base64 data and convert to blob
+      const response = await fetch(reel.voiceoverUrl);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `reelforge-voiceover-${Date.now()}.mp3`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } else {
+      // Regular URL - fetch and download
+      const response = await fetch(reel.voiceoverUrl);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `reelforge-voiceover-${Date.now()}.mp3`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    }
+    
+    showToast('Voiceover downloaded!', 'success');
+  } catch (error) {
+    console.error('Voiceover download error:', error);
+    showToast('Download failed: ' + error.message, 'error');
   }
 }
 
@@ -821,3 +882,4 @@ window.resetCreateModal = resetCreateModal;
 window.openBillingPortal = openBillingPortal;
 window.copyVideoCode = copyVideoCode;
 window.downloadVideoCode = downloadVideoCode;
+window.downloadVoiceover = downloadVoiceover;
