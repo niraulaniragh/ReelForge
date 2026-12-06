@@ -13,9 +13,40 @@
       "trialEndsAt": "2026-12-05T19:52:20.594Z",
       "subscriptionEndsAt": null,
       "createdAt": "2026-12-02T19:52:20.594Z"
+    },
+    {
+      "id": "02a26234-40b8-4e49-8cba-e0496798e2d4",
+      "email": "niragh.niraula@students.bcgava.com",
+      "passwordHash": "$2a$12$pNbxnsp4vtC6UhepfbxBNuCRFgyVFusrGxjUzmz8iArqH3K1NxRKS",
+      "name": "Niragh Niraula",
+      "plan": "trial",
+      "stripeCustomerId": null,
+      "stripeSubscriptionId": null,
+      "reelsRemaining": 2,
+      "reelsTotal": 1,
+      "trialEndsAt": "2026-12-05T20:06:02.106Z",
+      "subscriptionEndsAt": null,
+      "createdAt": "2026-12-02T20:06:02.106Z"
     }
   ],
-  "reels": [],
+  "reels": [
+    {
+      "id": "39ee00da-b189-4102-87fa-214e541dd189",
+      "userId": "02a26234-40b8-4e49-8cba-e0496798e2d4",
+      "title": "Why airplane windows have holes",
+      "topic": "Why airplane windows have holes",
+      "script": "You've been doing this wrong your whole life.\n\nToday we're talking about: Why airplane windows have holes\n\n[Main explanation would go here - in the full version, Claude AI generates this]\n\nThe science behind this is fascinating...\n\nAnd that's why why airplane windows have holes.\n\nFollow for more mind-blowing facts!",
+      "voiceoverUrl": null,
+      "videoUrl": null,
+      "thumbnailUrl": null,
+      "status": "completed",
+      "views": 1468,
+      "likes": 560,
+      "isViral": false,
+      "publishedAt": null,
+      "createdAt": "2026-12-03T19:23:24.420Z"
+    }
+  ],
   "trendingTopics": [
     {
       "id": 1,
@@ -25,6 +56,13 @@
       "trendScore": 95
     },
     {
+      "id": 10,
+      "title": "Why cats always land on their feet",
+      "category": "Animals",
+      "avgViews": 3200000,
+      "trendScore": 90
+    },
+    {
       "id": 2,
       "title": "How noise-canceling headphones work",
       "category": "Tech",
@@ -32,11 +70,25 @@
       "trendScore": 88
     },
     {
+      "id": 8,
+      "title": "Why the sky is blue",
+      "category": "Science",
+      "avgViews": 2100000,
+      "trendScore": 85
+    },
+    {
       "id": 3,
       "title": "The science behind ASMR tingles",
       "category": "Psychology",
       "avgViews": 1900000,
       "trendScore": 82
+    },
+    {
+      "id": 9,
+      "title": "How WiFi works through walls",
+      "category": "Tech",
+      "avgViews": 1600000,
+      "trendScore": 80
     },
     {
       "id": 4,
@@ -65,27 +117,6 @@
       "category": "Tech",
       "avgViews": 850000,
       "trendScore": 70
-    },
-    {
-      "id": 8,
-      "title": "Why the sky is blue",
-      "category": "Science",
-      "avgViews": 2100000,
-      "trendScore": 85
-    },
-    {
-      "id": 9,
-      "title": "How WiFi works through walls",
-      "category": "Tech",
-      "avgViews": 1600000,
-      "trendScore": 80
-    },
-    {
-      "id": 10,
-      "title": "Why cats always land on their feet",
-      "category": "Animals",
-      "avgViews": 3200000,
-      "trendScore": 90
     }
   ]
 }

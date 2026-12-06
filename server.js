@@ -15,6 +15,7 @@ const fs = require('fs');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const Stripe = require('stripe');
+const Anthropic = require('@anthropic-ai/sdk');
 
 // Initialize Express
 const app = express();
@@ -81,6 +82,15 @@ const stripe = process.env.STRIPE_SECRET_KEY?.startsWith('sk_')
 
 if (!stripe) {
   console.warn('⚠️  Stripe not configured. Payment features disabled.');
+}
+
+// Initialize Claude AI
+const anthropic = process.env.CLAUDE_API_KEY 
+  ? new Anthropic({ apiKey: process.env.CLAUDE_API_KEY })
+  : null;
+
+if (!anthropic) {
+  console.warn('⚠️  Claude API not configured. Using mock scripts.');
 }
 
 // ============================================
@@ -387,14 +397,27 @@ app.post('/api/reels', requireAuth, async (req, res) => {
     saveDB(db);
 
     // Simulate AI processing (complete after delay)
-    setTimeout(() => {
-      const reelIndex = db.reels.findIndex(r => r.id === reel.id);
-      if (reelIndex !== -1) {
-        db.reels[reelIndex].status = 'completed';
-        db.reels[reelIndex].script = generateScript(topic);
-        saveDB(db);
+    // Start async script generation
+    (async () => {
+      try {
+        const script = await generateScriptWithAI(topic);
+        const reelIndex = db.reels.findIndex(r => r.id === reel.id);
+        if (reelIndex !== -1) {
+          db.reels[reelIndex].status = 'completed';
+          db.reels[reelIndex].script = script;
+          saveDB(db);
+          console.log(`✅ Reel ${reel.id} script generated`);
+        }
+      } catch (error) {
+        console.error('Script generation failed:', error);
+        const reelIndex = db.reels.findIndex(r => r.id === reel.id);
+        if (reelIndex !== -1) {
+          db.reels[reelIndex].status = 'failed';
+          db.reels[reelIndex].script = 'Script generation failed. Please try again.';
+          saveDB(db);
+        }
       }
-    }, 5000);
+    })();
 
     res.json({ 
       success: true, 
@@ -645,7 +668,57 @@ app.post('/api/webhook', express.raw({ type: 'application/json' }), async (req, 
 // Helper Functions
 // ============================================
 
-function generateScript(topic) {
+// ============================================
+// AI Script Generation (Claude)
+// ============================================
+
+async function generateScriptWithAI(topic) {
+  if (!anthropic) {
+    return generateMockScript(topic);
+  }
+
+  try {
+    const message = await anthropic.messages.create({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1024,
+      messages: [
+        {
+          role: 'user',
+          content: `You are a viral video script writer. Write a 30-45 second script for a vertical video (TikTok/Instagram Reel) about: "${topic}"
+
+The script should:
+1. Start with a hook that grabs attention in the first 2 seconds
+2. Explain the topic in simple, engaging terms
+3. Include interesting facts or surprising information
+4. End with a call-to-action (follow, like, comment)
+
+Format the script like this:
+[HOOK - 2 seconds]
+(The attention-grabbing opening line)
+
+[MAIN CONTENT - 25-35 seconds]
+(The explanation, broken into short sentences for easy reading/voiceover)
+
+[CTA - 3 seconds]
+(Call to action)
+
+Also include:
+- Suggested background music mood
+- Key visual moments for 3D animation
+
+Keep it conversational and punchy. No fluff.`
+        }
+      ]
+    });
+
+    return message.content[0].text;
+  } catch (error) {
+    console.error('Claude API error:', error.message);
+    return generateMockScript(topic);
+  }
+}
+
+function generateMockScript(topic) {
   const hooks = [
     `You've been doing this wrong your whole life.`,
     `Here's something they don't teach you in school.`,
@@ -656,17 +729,24 @@ function generateScript(topic) {
 
   const hook = hooks[Math.floor(Math.random() * hooks.length)];
   
-  return `${hook}
+  return `[HOOK - 2 seconds]
+${hook}
 
+[MAIN CONTENT - 30 seconds]
 Today we're talking about: ${topic}
 
-[Main explanation would go here - in the full version, Claude AI generates this]
+[AI script generation unavailable - this is a placeholder]
 
 The science behind this is fascinating...
 
 And that's why ${topic.toLowerCase()}.
 
-Follow for more mind-blowing facts!`;
+[CTA - 3 seconds]
+Follow for more mind-blowing facts!
+
+---
+Suggested music: Curious, upbeat electronic
+Key visuals: 3D object reveal, zoom into details, satisfying animation`;
 }
 
 // ============================================
