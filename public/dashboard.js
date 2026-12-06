@@ -120,10 +120,15 @@ function updatePlanStatus() {
 async function loadStats() {
   try {
     const { stats } = await api('/api/stats');
-    document.getElementById('total-reels').textContent = stats.reelsCreated || 0;
-    document.getElementById('total-views').textContent = formatNumber(stats.totalViews || 0);
-    document.getElementById('total-likes').textContent = formatNumber(stats.totalLikes || 0);
-    document.getElementById('viral-hits').textContent = stats.viralHits || 0;
+    const totalReels = document.getElementById('total-reels');
+    const totalViews = document.getElementById('total-views');
+    const totalLikes = document.getElementById('total-likes');
+    const viralHits = document.getElementById('viral-hits');
+    
+    if (totalReels) totalReels.textContent = stats.reelsCreated || 0;
+    if (totalViews) totalViews.textContent = formatNumber(stats.totalViews || 0);
+    if (totalLikes) totalLikes.textContent = formatNumber(stats.totalLikes || 0);
+    if (viralHits) viralHits.textContent = stats.viralHits || 0;
   } catch (error) {
     console.error('Failed to load stats:', error);
   }
