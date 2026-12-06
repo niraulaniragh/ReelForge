@@ -131,21 +131,19 @@ app.use((req, res, next) => {
 app.use(express.urlencoded({ extended: true }));
 
 // Sessions
+const isProduction = process.env.NODE_ENV === 'production' || process.env.RAILWAY_ENVIRONMENT;
+
 app.use(session({
   secret: process.env.SESSION_SECRET || 'dev-secret-change-in-production',
   resave: false,
   saveUninitialized: false,
   cookie: {
-    secure: process.env.NODE_ENV === 'production',
+    secure: false, // Set to false - Railway handles HTTPS at proxy level
     httpOnly: true,
     sameSite: 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
-  },
-  proxy: true // Trust Railway's proxy
+  }
 }));
-
-// Trust proxy for Railway
-app.set('trust proxy', 1);
 
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
