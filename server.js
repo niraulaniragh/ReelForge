@@ -973,8 +973,15 @@ async function generateVoiceover(script, reelId) {
     const spokenText = script
       .replace(/\[.*?\]/g, '') // Remove [HOOK], [MAIN CONTENT], etc.
       .replace(/---[\s\S]*$/, '') // Remove everything after ---
+      .replace(/```[\s\S]*?```/g, '') // Remove code blocks
       .replace(/\n+/g, ' ')
-      .trim();
+      .trim()
+      .substring(0, 2500); // ElevenLabs limit
+
+    if (!spokenText || spokenText.length < 10) {
+      console.log('Script too short for voiceover');
+      return null;
+    }
 
     console.log(`Generating voiceover for reel ${reelId}...`);
 
@@ -991,19 +998,12 @@ async function generateVoiceover(script, reelId) {
       chunks.push(chunk);
     }
     const audioBuffer = Buffer.concat(chunks);
+    
+    // Convert to base64 data URL
+    const base64Audio = `data:audio/mpeg;base64,${audioBuffer.toString('base64')}`;
 
-    // Save to file
-    const audioDir = path.join(__dirname, 'public', 'audio');
-    if (!fs.existsSync(audioDir)) {
-      fs.mkdirSync(audioDir, { recursive: true });
-    }
-
-    const audioFileName = `${reelId}.mp3`;
-    const audioPath = path.join(audioDir, audioFileName);
-    fs.writeFileSync(audioPath, audioBuffer);
-
-    console.log(`✅ Voiceover saved: ${audioFileName}`);
-    return `/audio/${audioFileName}`;
+    console.log(`✅ Voiceover generated for reel ${reelId}`);
+    return base64Audio;
 
   } catch (error) {
     console.error('ElevenLabs error:', error.message);
