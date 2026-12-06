@@ -26,3 +26,4 @@ Open http://localhost:3000
 ## Deploy
 
 Push to main branch → Railway auto-deploys.
+# Triggered rebuild Sun  6 Dec 2026 12:46:37 CET
