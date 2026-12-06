@@ -333,6 +333,41 @@ app.get('/api/auth/me', requireAuth, (req, res) => {
   });
 });
 
+// Update profile
+app.post('/api/auth/update', requireAuth, (req, res) => {
+  const { name } = req.body;
+  
+  if (!name || name.trim().length === 0) {
+    return res.status(400).json({ error: 'Name is required' });
+  }
+
+  const userIndex = db.users.findIndex(u => u.id === req.session.userId);
+  if (userIndex === -1) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+
+  db.users[userIndex].name = name.trim();
+  saveDB(db);
+
+  res.json({ success: true });
+});
+
+// Delete account
+app.delete('/api/auth/delete', requireAuth, (req, res) => {
+  const userId = req.session.userId;
+  
+  // Delete user's reels
+  db.reels = db.reels.filter(r => r.userId !== userId);
+  
+  // Delete user
+  db.users = db.users.filter(u => u.id !== userId);
+  
+  saveDB(db);
+  
+  req.session.destroy();
+  res.json({ success: true });
+});
+
 // ============================================
 // API Routes: Reels
 // ============================================
@@ -417,21 +452,32 @@ app.post('/api/reels', requireAuth, async (req, res) => {
         // Generate script with Claude
         const script = await generateScriptWithAI(topic);
         
-        const reelIndex = db.reels.findIndex(r => r.id === reel.id);
+        let reelIndex = db.reels.findIndex(r => r.id === reel.id);
         if (reelIndex !== -1) {
           db.reels[reelIndex].script = script;
-          db.reels[reelIndex].status = 'generating_voice';
+          db.reels[reelIndex].status = 'generating_video_code';
           saveDB(db);
           console.log(`✅ Reel ${reel.id} script generated`);
+        }
+
+        // Generate video code with Claude
+        const videoCode = await generateVideoCode(topic, script);
+        
+        reelIndex = db.reels.findIndex(r => r.id === reel.id);
+        if (reelIndex !== -1) {
+          db.reels[reelIndex].videoCode = videoCode;
+          db.reels[reelIndex].status = 'generating_voice';
+          saveDB(db);
+          console.log(`✅ Reel ${reel.id} video code generated`);
         }
 
         // Generate voiceover with ElevenLabs
         const voiceoverUrl = await generateVoiceover(script, reel.id);
         
-        const reelIndex2 = db.reels.findIndex(r => r.id === reel.id);
-        if (reelIndex2 !== -1) {
-          db.reels[reelIndex2].voiceoverUrl = voiceoverUrl;
-          db.reels[reelIndex2].status = 'completed';
+        reelIndex = db.reels.findIndex(r => r.id === reel.id);
+        if (reelIndex !== -1) {
+          db.reels[reelIndex].voiceoverUrl = voiceoverUrl;
+          db.reels[reelIndex].status = 'completed';
           saveDB(db);
           console.log(`✅ Reel ${reel.id} completed`);
         }
@@ -744,6 +790,141 @@ Keep it conversational and punchy. No fluff.`
     console.error('Claude API error:', error.message);
     return generateMockScript(topic);
   }
+}
+
+// ============================================
+// AI Video Code Generation (Claude)
+// ============================================
+
+async function generateVideoCode(topic, script) {
+  if (!anthropic) {
+    return generateMockVideoCode(topic);
+  }
+
+  try {
+    const message = await anthropic.messages.create({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 4096,
+      messages: [
+        {
+          role: 'user',
+          content: `You are an expert video programmer. Generate code to create a viral short-form video (TikTok/Reel style) about: "${topic}"
+
+Here's the script for the video:
+${script}
+
+Generate a complete Remotion video component in React/TypeScript that creates this video. The video should:
+1. Be 1080x1920 (9:16 vertical format)
+2. Be 30-45 seconds long at 30fps
+3. Have animated text that appears with the voiceover
+4. Have smooth transitions and motion graphics
+5. Use a dark/modern color scheme with accent colors
+6. Include kinetic typography for key points
+7. Have a progress bar or visual timeline
+
+Return ONLY the code, structured like this:
+
+\`\`\`tsx
+// Video.tsx - Main video component
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring, Sequence } from 'remotion';
+
+export const MyVideo: React.FC = () => {
+  // Your video code here
+};
+\`\`\`
+
+Also provide a separate config file:
+
+\`\`\`tsx
+// config.ts - Video configuration
+export const videoConfig = {
+  fps: 30,
+  durationInFrames: 900, // 30 seconds
+  width: 1080,
+  height: 1920,
+};
+\`\`\`
+
+Make the animations smooth and professional. Use spring animations for text reveals. Include visual elements that match the topic.`
+        }
+      ]
+    });
+
+    return message.content[0].text;
+  } catch (error) {
+    console.error('Claude Video Code API error:', error.message);
+    return generateMockVideoCode(topic);
+  }
+}
+
+function generateMockVideoCode(topic) {
+  return `\`\`\`tsx
+// Video.tsx - Main video component for: ${topic}
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring, Sequence } from 'remotion';
+
+export const MyVideo: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  
+  // Title animation
+  const titleOpacity = interpolate(frame, [0, 30], [0, 1], { extrapolateRight: 'clamp' });
+  const titleY = spring({ frame, fps, from: 50, to: 0, durationInFrames: 30 });
+  
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#0a0a0a' }}>
+      {/* Hook Section - First 2 seconds */}
+      <Sequence from={0} durationInFrames={60}>
+        <AbsoluteFill style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+          <h1 style={{
+            color: '#fff',
+            fontSize: 72,
+            fontFamily: 'Inter, sans-serif',
+            fontWeight: 'bold',
+            opacity: titleOpacity,
+            transform: \`translateY(\${titleY}px)\`,
+            textAlign: 'center',
+            padding: '0 40px',
+          }}>
+            ${topic}
+          </h1>
+        </AbsoluteFill>
+      </Sequence>
+      
+      {/* Main Content */}
+      <Sequence from={60} durationInFrames={780}>
+        {/* Add your animated content here */}
+      </Sequence>
+      
+      {/* CTA Section */}
+      <Sequence from={840} durationInFrames={60}>
+        <AbsoluteFill style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+          <h2 style={{ color: '#8b5cf6', fontSize: 48 }}>
+            Follow for more! 🔥
+          </h2>
+        </AbsoluteFill>
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
+\`\`\`
+
+\`\`\`tsx
+// config.ts
+export const videoConfig = {
+  fps: 30,
+  durationInFrames: 900,
+  width: 1080,
+  height: 1920,
+};
+\`\`\`
+
+[This is placeholder code - Claude AI will generate real, customized video code based on your topic]`;
 }
 
 function generateMockScript(topic) {
