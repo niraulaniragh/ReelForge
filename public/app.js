@@ -13,16 +13,18 @@ document.addEventListener('DOMContentLoaded', () => {
 // NAVBAR
 // ==========================================
 function initNavbar() {
-  const navbar = document.querySelector('.navbar');
+  const navbar = document.querySelector('.nav');
   
-  // Scroll effect
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  });
+  // Scroll effect - only if navbar exists
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  }
   
   // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {

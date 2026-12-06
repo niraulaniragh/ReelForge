@@ -117,21 +117,25 @@ section {
 }
 
 /* Navigation */
-.navbar {
+.nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 1rem 0;
+  padding: 1rem 2rem;
   background: rgba(10, 10, 15, 0.8);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid transparent;
   transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.navbar.scrolled {
+.nav.scrolled {
   border-bottom-color: var(--border);
+  background: rgba(10, 10, 15, 0.95);
 }
 
 .navbar .container {
