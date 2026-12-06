@@ -3,379 +3,262 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReelForge - Your AI makes the reels. You just upload them.</title>
-  <link rel="stylesheet" href="style.css">
+  <title>ReelzFactory - AI makes your reels</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 </head>
 <body>
-  <!-- Hero Section -->
+  <!-- Nav -->
+  <nav class="nav">
+    <a href="#" class="logo">🎬 ReelzFactory</a>
+    <a href="#pricing" class="nav-cta">Get it — $39</a>
+  </nav>
+
+  <!-- Hero -->
   <section class="hero">
-    <div class="hero-content">
-      <div class="hero-badge">🎬 ReelForge</div>
-      <h1>Your AI makes the reels.<br>You just upload them.</h1>
-      <p class="hero-subtitle">A skill that turns Claude into your personal video editor. Give it an idea, get back a finished reel: script, voiceover, animation, subtitles, and sound effects.</p>
-      <div class="hero-badges">
-        <span class="badge badge-fire">🔥 $39 before it goes to $99</span>
-        <span class="badge">⚡ Instant download</span>
-        <span class="badge">🔒 Secure checkout</span>
-      </div>
-      <a href="#pricing" class="btn btn-primary btn-large">Get ReelForge - $39</a>
-    </div>
+    <div class="hero-badge">One-time payment • Instant download</div>
+    <h1>AI makes your reels.<br>You just post them.</h1>
+    <p class="hero-sub">Give Claude a topic. Get back a finished video with script, voiceover, and animation. No editing. No filming. No skills needed.</p>
+    <a href="#pricing" class="btn">Get ReelzFactory — $39</a>
+    <p class="hero-note">Works with Claude Code & Codex</p>
   </section>
 
-  <!-- What You Get Section -->
-  <section class="what-you-get">
-    <div class="container">
-      <span class="section-number">01</span>
-      <h2>What you get</h2>
-      <p class="section-subtitle">Everything you need to turn Claude into a reel-making machine.</p>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🧠</div>
-          <h3>Claude Skill</h3>
-          <p>Pre-built prompts and instructions that make Claude an expert at creating viral video scripts and code.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📝</div>
-          <h3>Script Framework</h3>
-          <p>Proven viral hooks, storytelling structures, and engagement patterns that get views.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎬</div>
-          <h3>Video Code Generator</h3>
-          <p>Claude writes Remotion code that renders into professional animated videos.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎙️</div>
-          <h3>Voiceover Integration</h3>
-          <p>Automatic ElevenLabs voice generation with the perfect tone and pacing.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎵</div>
-          <h3>Sound Effects Pack</h3>
-          <p>15+ royalty-free sound effects optimized for viral content (whooshes, impacts, transitions).</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📖</div>
-          <h3>Step-by-Step Guide</h3>
-          <p>Complete setup instructions. Copy, paste, done. No coding required.</p>
-        </div>
+  <!-- Demo -->
+  <section class="demo">
+    <div class="demo-window">
+      <div class="demo-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="demo-title">Claude + ReelzFactory</span>
       </div>
-    </div>
-  </section>
-
-  <!-- How It Works Section -->
-  <section class="how-it-works">
-    <div class="container">
-      <span class="section-number">02</span>
-      <h2>How it works</h2>
-      <p class="section-subtitle">One prompt. One reel. That simple.</p>
-
-      <div class="demo-container">
-        <div class="demo-window">
-          <div class="demo-header">
-            <div class="demo-dots">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="demo-title">Claude + ReelForge</span>
-          </div>
-          <div class="demo-content">
-            <div class="chat-message user">
-              <p>Make me a reel: Why do noise-canceling headphones feel like silence?</p>
-            </div>
-            
-            <div class="task-list">
-              <h4>Working on it...</h4>
-              <div class="task done">✓ Research the science</div>
-              <div class="task done">✓ Write viral hook + script</div>
-              <div class="task done">✓ Generate voiceover</div>
-              <div class="task done">✓ Create video animation</div>
-              <div class="task done">✓ Add subtitles & sound effects</div>
-              <div class="task done">✓ Export final video</div>
-            </div>
-
-            <div class="chat-message assistant">
-              <p>Done! Here's your reel, ready to post:</p>
-              <div class="file-list">
-                <div class="file file-video">
-                  <span class="file-icon">▶</span>
-                  <span class="file-name">noise-canceling-reel.mp4</span>
-                  <span class="file-meta">32s • 1080x1920</span>
-                </div>
-                <div class="file file-image">
-                  <span class="file-icon">🖼</span>
-                  <span class="file-name">thumbnail.jpg</span>
-                </div>
-                <div class="file file-text">
-                  <span class="file-icon">📄</span>
-                  <span class="file-name">caption.txt</span>
-                </div>
-              </div>
-            </div>
+      <div class="demo-body">
+        <div class="msg user">Make me a reel about why ice is slippery</div>
+        <div class="msg bot">
+          <div class="typing">Working on it...</div>
+          <ul class="tasks">
+            <li class="done">✓ Researched the science</li>
+            <li class="done">✓ Wrote viral script</li>
+            <li class="done">✓ Generated voiceover</li>
+            <li class="done">✓ Created video code</li>
+            <li class="done">✓ Exported final reel</li>
+          </ul>
+          <div class="files">
+            <div class="file">▶ ice-reel.mp4 <span>32s</span></div>
+            <div class="file">🖼 thumbnail.jpg</div>
+            <div class="file">📄 caption.txt</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Steps Section -->
-  <section class="steps-section">
-    <div class="container">
-      <span class="section-number">03</span>
-      <h2>Three steps to viral</h2>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-number">1</span>
-          <h3>Download & Install</h3>
-          <p>Get the ZIP, drop the folder into Claude Code or Codex. Follow the 5-minute setup guide.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-number">2</span>
-          <h3>Give it a topic</h3>
-          <p>"Make me a reel about..." and Claude handles everything: research, script, voice, video.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-number">3</span>
-          <h3>Post & grow</h3>
-          <p>Download your finished reel and upload to Instagram, TikTok, YouTube Shorts. Watch it blow up.</p>
-        </div>
+  <!-- How it works -->
+  <section class="steps">
+    <h2>How it works</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Download & install</h3>
+        <p>Drop the folder into Claude. Follow the 5-min setup guide.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Ask for a reel</h3>
+        <p>"Make me a reel about..." — Claude handles everything.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Post & grow</h3>
+        <p>Download your video. Upload to TikTok, Reels, Shorts.</p>
       </div>
     </div>
   </section>
 
-  <!-- Results Section -->
-  <section class="results-section">
-    <div class="container">
-      <span class="section-number">04</span>
-      <h2>Real results</h2>
+  <!-- What's inside -->
+  <section class="features">
+    <h2>What's inside</h2>
+    <div class="features-grid">
+      <div class="feature">
+        <span class="icon">🧠</span>
+        <h3>Claude Skill</h3>
+        <p>Pre-built prompts that turn Claude into a reel expert</p>
+      </div>
+      <div class="feature">
+        <span class="icon">📝</span>
+        <h3>Viral Scripts</h3>
+        <p>Hook templates & frameworks that get views</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🎙️</span>
+        <h3>Voiceover</h3>
+        <p>Auto-generates voice using ElevenLabs or free alternatives</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🎬</span>
+        <h3>Video Code</h3>
+        <p>Remotion code that renders into real videos</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🌍</span>
+        <h3>Multi-language</h3>
+        <p>Works in English, Spanish, French, German, and more</p>
+      </div>
+      <div class="feature">
+        <span class="icon">📖</span>
+        <h3>Full Guides</h3>
+        <p>Setup, hooks, scripts, topics — everything explained</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof -->
+  <section class="proof">
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num">< 5 min</span>
+        <span class="stat-label">per video</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">$0</span>
+        <span class="stat-label">editing skills</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">videos forever</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <h2>Get ReelzFactory</h2>
+    <p class="pricing-sub">One payment. Unlimited reels. Forever.</p>
+    
+    <div class="pricing-cards">
+      <div class="card">
+        <h3>Starter</h3>
+        <p class="card-desc">Everything to create viral reels</p>
+        <div class="price">$39</div>
+        <div class="price-old">$99 after launch</div>
+        <ul>
+          <li>✓ Full Claude skill</li>
+          <li>✓ Viral hook templates</li>
+          <li>✓ Script frameworks</li>
+          <li>✓ Voiceover integration</li>
+          <li>✓ Video code generator</li>
+          <li>✓ Multi-language support</li>
+          <li>✓ Setup guide</li>
+          <li>✓ 2 example reels</li>
+        </ul>
+        <a href="#" class="btn btn-full" id="buy-starter">Get Starter — $39</a>
+      </div>
       
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-number">2M+</span>
-          <span class="stat-label">Views generated</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">500+</span>
-          <span class="stat-label">Reels created</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">< 5min</span>
-          <span class="stat-label">Per video</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">$0</span>
-          <span class="stat-label">Editing skills needed</span>
-        </div>
-      </div>
-
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p>"I went from 200 followers to 15K in a month. The reels practically make themselves."</p>
-          <span class="author">— Alex R.</span>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p>"Used to spend 3 hours editing one reel. Now I make 5 a day while doing other work."</p>
-          <span class="author">— Sarah M.</span>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">★★★★★</div>
-          <p>"My first ReelForge video got 400K views. I'm never editing manually again."</p>
-          <span class="author">— James T.</span>
-        </div>
+      <div class="card featured">
+        <div class="card-badge">POPULAR</div>
+        <h3>Pro</h3>
+        <p class="card-desc">Starter + trend finder + updates</p>
+        <div class="price">$79</div>
+        <div class="price-old">$179 after launch</div>
+        <ul>
+          <li>✓ Everything in Starter</li>
+          <li>✓ Viral topic detector</li>
+          <li>✓ Trend analysis prompts</li>
+          <li>✓ Advanced hooks library</li>
+          <li>✓ Caption generator</li>
+          <li>✓ Priority support</li>
+          <li>✓ Future updates free</li>
+          <li>✓ 5 example reels</li>
+        </ul>
+        <a href="#" class="btn btn-full" id="buy-pro">Get Pro — $79</a>
       </div>
     </div>
   </section>
 
-  <!-- Pricing Section -->
-  <section class="pricing-section" id="pricing">
-    <div class="container">
-      <span class="section-number">05</span>
-      <h2>Get ReelForge</h2>
-      <p class="section-subtitle">One payment. Unlimited reels. Forever yours.</p>
-
-      <div class="pricing-grid">
-        <!-- Starter -->
-        <div class="pricing-card">
-          <div class="pricing-header">
-            <h3>ReelForge Starter</h3>
-            <p>Everything you need to create viral reels with AI.</p>
-            <div class="price">
-              <span class="price-current">$39</span>
-              <span class="price-old">$99 after launch</span>
-            </div>
-          </div>
-          <ul class="features-list">
-            <li>✓ Full Claude skill & prompts</li>
-            <li>✓ Viral script framework</li>
-            <li>✓ Video code generator</li>
-            <li>✓ ElevenLabs voice integration</li>
-            <li>✓ 15+ sound effects</li>
-            <li>✓ Step-by-step setup guide</li>
-            <li>✓ 2 example reels with scripts</li>
-            <li>✓ Unlimited videos forever</li>
-          </ul>
-          <a href="#" class="btn btn-primary btn-full" id="buy-starter">Get Starter — $39</a>
-          <p class="pricing-note">Instant download • One-time payment</p>
-        </div>
-
-        <!-- Pro -->
-        <div class="pricing-card featured">
-          <div class="card-badge">MOST POPULAR</div>
-          <div class="pricing-header">
-            <h3>ReelForge Pro</h3>
-            <p>Starter + viral topic finder + multi-platform optimization.</p>
-            <div class="price">
-              <span class="price-current">$79</span>
-              <span class="price-old">$179 after launch</span>
-            </div>
-          </div>
-          <ul class="features-list">
-            <li>✓ Everything in Starter</li>
-            <li>✓ Viral topic detector</li>
-            <li>✓ Trend analysis prompts</li>
-            <li>✓ Multi-platform formats (TikTok, Reels, Shorts)</li>
-            <li>✓ Advanced hook templates</li>
-            <li>✓ Caption & hashtag generator</li>
-            <li>✓ Priority email support</li>
-            <li>✓ Future updates included</li>
-          </ul>
-          <a href="#" class="btn btn-primary btn-full" id="buy-pro">Get Pro — $79</a>
-          <p class="pricing-note">Best value • Instant download</p>
-        </div>
+  <!-- Requirements -->
+  <section class="requirements">
+    <h2>What you need</h2>
+    <div class="req-grid">
+      <div class="req">
+        <span>💻</span>
+        <strong>Computer</strong>
+        <p>Mac, Windows, Linux</p>
+      </div>
+      <div class="req">
+        <span>🤖</span>
+        <strong>Claude Pro</strong>
+        <p>$20/month</p>
+      </div>
+      <div class="req">
+        <span>🎙️</span>
+        <strong>Voice (optional)</strong>
+        <p>ElevenLabs or free TTS</p>
       </div>
     </div>
+    <p class="req-note">Total: ~$20/month for unlimited reels</p>
   </section>
 
-  <!-- Requirements Section -->
-  <section class="requirements-section">
-    <div class="container">
-      <h2>What you need</h2>
-      <div class="requirements-grid">
-        <div class="requirement">
-          <span class="req-icon">💻</span>
-          <h4>Computer</h4>
-          <p>Mac, Windows, or Linux</p>
-        </div>
-        <div class="requirement">
-          <span class="req-icon">🤖</span>
-          <h4>Claude Pro</h4>
-          <p>$20/month subscription</p>
-        </div>
-        <div class="requirement">
-          <span class="req-icon">🎙️</span>
-          <h4>ElevenLabs</h4>
-          <p>Free tier works, or $5/month</p>
-        </div>
-        <div class="requirement">
-          <span class="req-icon">⚡</span>
-          <h4>Node.js</h4>
-          <p>Free, one-time install</p>
-        </div>
-      </div>
-      <p class="requirements-note">Total cost: ~$25/month for unlimited reels. No coding skills required.</p>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="faq-section">
-    <div class="container">
-      <span class="section-number">06</span>
-      <h2>Questions</h2>
-
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question">What exactly do I get?</button>
-          <div class="faq-answer">
-            <p>A downloadable ZIP containing: the Claude skill (prompts & instructions), viral script frameworks, video generation tools, sound effects pack, ElevenLabs integration, example reels, and a complete setup guide. Everything you need to make Claude create reels for you.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Do I need to know how to code?</button>
-          <div class="faq-answer">
-            <p>No. You copy a folder, run a couple install commands (we show you exactly what to type), and then just chat with Claude. If you can copy/paste and type "make me a reel about...", you're good.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">How long does it take to make a video?</button>
-          <div class="faq-answer">
-            <p>You spend about 1-2 minutes typing your request and reviewing the result. Claude takes a few more minutes to research, write, generate voice, and render. Total: under 10 minutes for a finished reel.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Is there a limit on videos?</button>
-          <div class="faq-answer">
-            <p>No limits from us. You can make as many reels as you want. The only limits are your Claude subscription (Pro gives you plenty) and ElevenLabs voice credits.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">What kind of videos can I make?</button>
-          <div class="faq-answer">
-            <p>Explainer reels, educational content, curiosity hooks ("Why does X happen?"), listicles, tutorials, storytelling — any topic. Tech, science, lifestyle, business, fitness, whatever niche you're in.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Do I need to show my face?</button>
-          <div class="faq-answer">
-            <p>No. The reels are animated/visual with AI voiceover. No camera, no face, no filming anything. Perfect for faceless accounts.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Can I use these for client work?</button>
-          <div class="faq-answer">
-            <p>Yes. The videos you create are yours to use however you want — your accounts, client accounts, sell them as a service. Just don't resell or share the ReelForge skill itself.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">What if it doesn't work for me?</button>
-          <div class="faq-answer">
-            <p>Digital products are non-refundable since you get instant access. But we include detailed setup guides and support — if you follow the steps, it works.</p>
-          </div>
-        </div>
-      </div>
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Do I need to know how to code?</summary>
+        <p>No. You copy a folder, run one install command, then just chat with Claude. That's it.</p>
+      </details>
+      <details>
+        <summary>How long does each video take?</summary>
+        <p>About 2 minutes of your time. Type your request, review the result. Claude does the rest.</p>
+      </details>
+      <details>
+        <summary>Is there a limit on videos?</summary>
+        <p>No limits from us. Make as many as you want. Only limit is your Claude subscription.</p>
+      </details>
+      <details>
+        <summary>What languages are supported?</summary>
+        <p>Claude auto-detects your language. Works in English, Spanish, French, German, Portuguese, Italian, Dutch, and more.</p>
+      </details>
+      <details>
+        <summary>Do I need ElevenLabs?</summary>
+        <p>It's optional. You can use free alternatives like Edge TTS or OpenAI TTS. Guide included.</p>
+      </details>
+      <details>
+        <summary>Can I use videos for clients?</summary>
+        <p>Yes. Videos you create are 100% yours. Just don't resell the ReelzFactory files.</p>
+      </details>
+      <details>
+        <summary>What if it doesn't work?</summary>
+        <p>Digital products are non-refundable. But we include detailed guides — if you follow them, it works.</p>
+      </details>
     </div>
   </section>
 
   <!-- Final CTA -->
   <section class="final-cta">
-    <div class="container">
-      <h2>Your next viral reel<br>is one prompt away.</h2>
-      <p>Stop spending hours editing. Let AI do the work.</p>
-      <a href="#pricing" class="btn btn-primary btn-large">Get ReelForge — $39</a>
-      <p class="cta-note">One-time payment • Instant download • Unlimited reels</p>
-    </div>
+    <h2>Your next viral reel is one prompt away.</h2>
+    <a href="#pricing" class="btn btn-large">Get ReelzFactory — $39</a>
+    <p>One-time payment • Instant download • Unlimited reels</p>
   </section>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <span class="footer-brand">🎬 ReelForge</span>
-        <div class="footer-links">
-          <a href="#">Terms</a>
-          <a href="#">Privacy</a>
-          <a href="#">Contact</a>
-        </div>
+  <footer>
+    <div class="footer-content">
+      <span>🎬 ReelzFactory</span>
+      <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
       </div>
-      <p class="footer-copy">© 2024 ReelForge. All rights reserved.</p>
     </div>
+    <p class="copy">© 2024 ReelzFactory. All rights reserved.</p>
   </footer>
 
   <!-- Sticky CTA -->
-  <div class="sticky-cta">
-    <div class="sticky-content">
-      <div class="sticky-info">
-        <span class="sticky-title">ReelForge</span>
-        <span class="sticky-price">$39 <small>→ $99 soon</small></span>
-      </div>
-      <a href="#pricing" class="btn btn-primary">Get it now</a>
-    </div>
+  <div class="sticky">
+    <span class="sticky-text">ReelzFactory</span>
+    <span class="sticky-price">$39</span>
+    <a href="#pricing" class="btn btn-sm">Get it</a>
   </div>
 
   <script src="app.js"></script>
