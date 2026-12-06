@@ -138,9 +138,14 @@ app.use(session({
   cookie: {
     secure: process.env.NODE_ENV === 'production',
     httpOnly: true,
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
-  }
+  },
+  proxy: true // Trust Railway's proxy
 }));
+
+// Trust proxy for Railway
+app.set('trust proxy', 1);
 
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
